@@ -1,12 +1,13 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import ProductViewSet
+from .views import ProductViewSet, CategoryViewSet, SupplierViewSet, UnitOfMeasureViewSet
 
-# Create a router and register the ProductViewSet
 router = DefaultRouter()
-router.register(r'products/list', ProductViewSet, basename='product')
+router.register(r'products/list', ProductViewSet)
+router.register(r'categories', CategoryViewSet)
+router.register(r'suppliers', SupplierViewSet)
+router.register(r'units-of-measure', UnitOfMeasureViewSet)
 
-# Include the router's URL patterns in the urlpatterns
 urlpatterns = [
-    path('', include(router.urls)),  # Include all router-generated URLs
+    path('api/', include(router.urls)),
 ]

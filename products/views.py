@@ -3,8 +3,8 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
 
-from .models import Product
-from .serializers import ProductSerializer
+from .models import *
+from .serializers import ProductSerializer, CategorySerializer, SupplierSerializer, UnitOfMeasureSerializer
 
 
 class ProductPagination(PageNumberPagination):
@@ -58,3 +58,48 @@ class ProductViewSet(viewsets.ModelViewSet):
         """
         serializer.save()
 
+
+
+# ViewSet for Category model
+class CategoryViewSet(viewsets.ModelViewSet):
+    """
+    A viewset for viewing and editing category instances.
+    """
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [IsAuthenticated]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = CategorySerializer(queryset, many=True)
+        return Response(serializer.data)
+
+
+# ViewSet for Supplier model
+class SupplierViewSet(viewsets.ModelViewSet):
+    """
+    A viewset for viewing and editing supplier instances.
+    """
+    queryset = Supplier.objects.all()
+    serializer_class = SupplierSerializer
+    permission_classes = [IsAuthenticated]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = SupplierSerializer(queryset, many=True)
+        return Response(serializer.data)
+
+
+# ViewSet for UnitOfMeasure model
+class UnitOfMeasureViewSet(viewsets.ModelViewSet):
+    """
+    A viewset for viewing and editing unit of measure instances.
+    """
+    queryset = UnitOfMeasure.objects.all()
+    serializer_class = UnitOfMeasureSerializer
+    permission_classes = [IsAuthenticated]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = UnitOfMeasureSerializer(queryset, many=True)
+        return Response(serializer.data)
