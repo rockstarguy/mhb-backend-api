@@ -1,7 +1,10 @@
 from django.contrib.auth.models import User
-from accounts.serializers import UserSerializer, LoginSerializer
+from accounts.serializers import UserSerializer, LoginSerializer, UserInfoSerializer
 from rest_framework import generics, status
 from rest_framework.response import Response
+
+from rest_framework.permissions import IsAuthenticated
+
 
 
 class LoginViewSet(generics.GenericAPIView):
@@ -16,3 +19,11 @@ class LoginViewSet(generics.GenericAPIView):
         return Response({"user": UserSerializer(user,
             context=self.get_serializer_context()).data, "message": "Login efetuado"},
             status=status.HTTP_200_OK)
+
+
+class UserInfoViewSet(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        serializer = UserInfoSerializer(request.user)
+        return Response(serializer.data)

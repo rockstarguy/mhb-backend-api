@@ -64,8 +64,15 @@ class Product(models.Model):
     image_file = models.ImageField(upload_to='product_images/', blank=True, null=True)
     item_status = models.CharField(max_length=50, choices=ITEM_STATUS, default='Active')
 
+    # created_at = models.DateTimeField(auto_now_add=True)
+    # updated_at = models.DateTimeField(auto_now=True)
+
     def __str__(self):
         return self.name
+    
+    # @property
+    # def is_low_stock(self):
+    #     return self.stock_quantity < 10  # Adjust threshold as needed
 
 class InventoryTransaction(models.Model):
     TRANSACTION_TYPE_CHOICES = [
@@ -81,3 +88,44 @@ class InventoryTransaction(models.Model):
 
     def __str__(self):
         return f"{self.transaction_type} - {self.product.name} ({self.quantity})"
+
+
+# class Customer(models.Model):
+#     first_name = models.CharField(max_length=255)
+#     last_name = models.CharField(max_length=255)
+#     email = models.EmailField(unique=True)
+#     phone = models.CharField(max_length=15, blank=True, null=True)
+#     created_at = models.DateTimeField(auto_now_add=True)
+
+#     def __str__(self):
+#         return f"{self.first_name} {self.last_name}"
+
+
+# class QuotationRequest(models.Model):
+#     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="quotations")
+#     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="quotations")
+#     quantity = models.IntegerField()
+#     request_date = models.DateTimeField(auto_now_add=True)
+#     status = models.CharField(
+#         max_length=50, 
+#         choices=[('Pending', 'Pending'), ('Approved', 'Approved'), ('Rejected', 'Rejected')],
+#         default='Pending'
+#     )
+
+#     def __str__(self):
+#         return f"Quotation by {self.customer} for {self.product}"
+
+
+# class Payment(models.Model):
+#     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="payments")
+#     amount = models.DecimalField(max_digits=10, decimal_places=2)
+#     due_date = models.DateField()
+#     status = models.CharField(
+#         max_length=50, 
+#         choices=[('Pending', 'Pending'), ('Paid', 'Paid')],
+#         default='Pending'
+#     )
+#     created_at = models.DateTimeField(auto_now_add=True)
+
+#     def __str__(self):
+#         return f"Payment by {self.customer} - {self.status}"
