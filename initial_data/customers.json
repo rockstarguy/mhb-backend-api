@@ -1,0 +1,194 @@
+{
+    "customers": [
+      {
+        "user": {
+          "username": "john.doe1",
+          "password": "password123",
+          "email": "john.doe1@example.com",
+          "first_name": "John",
+          "last_name": "Doe"
+        },
+        "first_name": "John",
+        "last_name": "Doe",
+        "job_title": "CEO",
+        "company_name": "Tech Innovators Inc.",
+        "company_address": "123 Innovation Street, Tech City, TX 75001",
+        "company_website": "http://www.techinnovators.com",
+        "contact_email": "contact@techinnovators.com",
+        "contact_phone": "+1234567890",
+        "secondary_contact_name": "Jane Smith",
+        "secondary_contact_email": "jane.smith@techinnovators.com",
+        "secondary_contact_phone": "+0987654321",
+        "notes": "This is a leading tech innovation company."
+      },
+      {
+        "user": {
+          "username": "jane.smith2",
+          "password": "password234",
+          "email": "jane.smith2@example.com",
+          "first_name": "Jane",
+          "last_name": "Smith"
+        },
+        "first_name": "Jane",
+        "last_name": "Smith",
+        "job_title": "CTO",
+        "company_name": "Innovative Solutions",
+        "company_address": "456 Tech Blvd, Silicon Valley, CA 94043",
+        "company_website": "http://www.innovativesolutions.com",
+        "contact_email": "contact@innovativesolutions.com",
+        "contact_phone": "+2345678901",
+        "secondary_contact_name": "Mark Johnson",
+        "secondary_contact_email": "mark.johnson@innovativesolutions.com",
+        "secondary_contact_phone": "+1098765432",
+        "notes": "Innovative solutions in AI and cloud computing."
+      },
+      {
+        "user": {
+          "username": "mark.johnson3",
+          "password": "password345",
+          "email": "mark.johnson3@example.com",
+          "first_name": "Mark",
+          "last_name": "Johnson"
+        },
+        "first_name": "Mark",
+        "last_name": "Johnson",
+        "job_title": "Marketing Director",
+        "company_name": "Global Enterprises",
+        "company_address": "789 Market Street, New York, NY 10001",
+        "company_website": "http://www.globalenterprises.com",
+        "contact_email": "contact@globalenterprises.com",
+        "contact_phone": "+3456789012",
+        "secondary_contact_name": "Rachel Lee",
+        "secondary_contact_email": "rachel.lee@globalenterprises.com",
+        "secondary_contact_phone": "+2109876543",
+        "notes": "Global marketing and retail services."
+      },
+      {
+        "user": {
+          "username": "rachel.lee4",
+          "password": "password456",
+          "email": "rachel.lee4@example.com",
+          "first_name": "Rachel",
+          "last_name": "Lee"
+        },
+        "first_name": "Rachel",
+        "last_name": "Lee",
+        "job_title": "Project Manager",
+        "company_name": "Tech Solutions Ltd.",
+        "company_address": "101 High Street, London, UK",
+        "company_website": "http://www.techsolutions.com",
+        "contact_email": "contact@techsolutions.com",
+        "contact_phone": "+4567890123",
+        "secondary_contact_name": "Sarah Williams",
+        "secondary_contact_email": "sarah.williams@techsolutions.com",
+        "secondary_contact_phone": "+3210987654",
+        "notes": "Tech solutions for businesses worldwide."
+      },
+      {
+        "user": {
+          "username": "sarah.williams5",
+          "password": "password567",
+          "email": "sarah.williams5@example.com",
+          "first_name": "Sarah",
+          "last_name": "Williams"
+        },
+        "first_name": "Sarah",
+        "last_name": "Williams",
+        "job_title": "HR Manager",
+        "company_name": "Worldwide Corp.",
+        "company_address": "202 Business Avenue, Chicago, IL 60601",
+        "company_website": "http://www.worldwidecorp.com",
+        "contact_email": "contact@worldwidecorp.com",
+        "contact_phone": "+5678901234",
+        "secondary_contact_name": "James Brown",
+        "secondary_contact_email": "james.brown@worldwidecorp.com",
+        "secondary_contact_phone": "+4321098765",
+        "notes": "HR and employee solutions."
+      },
+      {
+        "user": {
+          "username": "james.brown6",
+          "password": "password678",
+          "email": "james.brown6@example.com",
+          "first_name": "James",
+          "last_name": "Brown"
+        },
+        "first_name": "James",
+        "last_name": "Brown",
+        "job_title": "Chief Engineer",
+        "company_name": "Advanced Manufacturing Co.",
+        "company_address": "303 Factory Road, Detroit, MI 48201",
+        "company_website": "http://www.advancedmanufacturing.com",
+        "contact_email": "contact@advancedmanufacturing.com",
+        "contact_phone": "+6789012345",
+        "secondary_contact_name": "Linda Green",
+        "secondary_contact_email": "linda.green@advancedmanufacturing.com",
+        "secondary_contact_phone": "+5432109876",
+        "notes": "Engineering and manufacturing innovations."
+      },
+      {
+        "user": {
+          "username": "linda.green7",
+          "password": "password789",
+          "email": "linda.green7@example.com",
+          "first_name": "Linda",
+          "last_name": "Green"
+        },
+        "first_name": "Linda",
+        "last_name": "Green",
+        "job_title": "Finance Director",
+        "company_name": "Financial Partners LLC",
+        "company_address": "404 Capital Drive, Miami, FL 33101",
+        "company_website": "http://www.financialpartners.com",
+        "contact_email": "contact@financialpartners.com",
+        "contact_phone": "+7890123456",
+        "secondary_contact_name": "David Blue",
+        "secondary_contact_email": "david.blue@financialpartners.com",
+        "secondary_contact_phone": "+6543210987",
+        "notes": "Financial advisory and services."
+      },
+      {
+        "user": {
+          "username": "david.blue8",
+          "password": "password890",
+          "email": "david.blue8@example.com",
+          "first_name": "David",
+          "last_name": "Blue"
+        },
+        "first_name": "David",
+        "last_name": "Blue",
+        "job_title": "Legal Advisor",
+        "company_name": "Legal Solutions Group",
+        "company_address": "505 Law Lane, Boston, MA 02108",
+        "company_website": "http://www.legalsolutionsgroup.com",
+        "contact_email": "contact@legalsolutionsgroup.com",
+        "contact_phone": "+8901234567",
+        "secondary_contact_name": "Emily Black",
+        "secondary_contact_email": "emily.black@legalsolutionsgroup.com",
+        "secondary_contact_phone": "+7654321098",
+        "notes": "Legal consulting and services."
+      },
+      {
+        "user": {
+          "username": "emily.black9",
+          "password": "password901",
+          "email": "emily.black9@example.com",
+          "first_name": "Emily",
+          "last_name": "Black"
+        },
+        "first_name": "Emily",
+        "last_name": "Black",
+        "job_title": "Operations Head",
+        "company_name": "Digital Enterprises",
+        "company_address": "606 Innovation Parkway, San Francisco, CA 94101",
+        "company_website": "http://www.digitalenterprises.com",
+        "contact_email": "contact@digitalenterprises.com",
+        "contact_phone": "+9012345678",
+        "secondary_contact_name": "Tom White",
+        "secondary_contact_email": "tom.white@digitalenterprises.com",
+        "secondary_contact_phone": "+8765432109",
+        "notes": "Digital transformation services."
+      }
+    ]
+  }
+  

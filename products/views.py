@@ -1,11 +1,11 @@
+from rest_framework.views import APIView  # Correct import
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
 
 from .models import *
-from .serializers import ProductSerializer, CategorySerializer, SupplierSerializer, UnitOfMeasureSerializer
-
+from .serializers import *
 
 class ProductPagination(PageNumberPagination):
     page_size_query_param = 'pageSize'  # Enable pageSize customization
@@ -103,3 +103,76 @@ class UnitOfMeasureViewSet(viewsets.ModelViewSet):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = UnitOfMeasureSerializer(queryset, many=True)
         return Response(serializer.data)
+
+
+# class LowStockProductListView(viewsets.ModelViewSet):
+#     """
+#     API view to list products with stock quantity below 10.
+#     """
+   
+#     queryset = Product.objects.filter(stock_quantity__lt=10)
+#     serializer_class = LowStockProductSerializer
+#     pagination_class = ProductPagination
+#     permission_classes = [IsAuthenticated]
+
+#     def list(self, request, *args, **kwargs):
+#         """
+#         Override the list method to customize response.
+#         """
+#         queryset = self.filter_queryset(self.get_queryset())
+#         page = self.paginate_queryset(queryset)
+#         if page is not None:
+#             serializer = self.get_serializer(page, many=True)
+#             return self.get_paginated_response(serializer.data)
+
+#         serializer = self.get_serializer(queryset, many=True)
+#         return Response(serializer.data)
+    
+class LowStockProductViewSet(viewsets.ReadOnlyModelViewSet):
+    """
+    ViewSet to list products with stock quantity below 10.
+    """
+    serializer_class = LowStockProductSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Product.objects.filter(stock_quantity__lt=10)
+
+
+class QuotationRequestViewSet(viewsets.ModelViewSet):
+    """
+    A view to handle QuotationRequest creation along with multiple QuotationItems.
+    """
+    queryset = QuotationRequest.objects.all()
+    serializer_class = QuotationRequestSerializer
+
+    def create(self, request, *args, **kwargs):
+        # Extract QuotationRequest data
+        quotation_request_data = {
+            key: value for key, value in request.data.items() if key != 'quotation_items'
+        }
+
+        # Extract QuotationItem data
+        quotation_items_data = request.data.get('quotation_items', [])
+
+        # Validate and save QuotationRequest
+        quotation_request_serializer = self.get_serializer(data=quotation_request_data)
+        quotation_request_serializer.is_valid(raise_exception=True)
+        quotation_request = quotation_request_serializer.save()
+
+        # Validate and save each QuotationItem
+        errors = []
+        for item_data in quotation_items_data:
+            item_data['quotation_request'] = quotation_request.id  # Link item to the QuotationRequest
+            item_serializer = QuotationItemSerializer(data=item_data)
+            if item_serializer.is_valid():
+                item_serializer.save()
+            else:
+                errors.append(item_serializer.errors)
+
+        # Handle any errors during QuotationItem creation
+        if errors:
+            return Response({'quotation_items_errors': errors}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Return the created QuotationRequest with associated QuotationItems
+        return Response(quotation_request_serializer.data, status=status.HTTP_201_CREATED)

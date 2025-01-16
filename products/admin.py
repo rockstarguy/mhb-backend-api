@@ -6,6 +6,9 @@ admin.site.register(Supplier)
 admin.site.register(Product)
 admin.site.register(InventoryTransaction)
 admin.site.register(UnitOfMeasure)
+admin.site.register(QuotationRequest)
+admin.site.register(QuotationItem)
+
 
 
 # @admin.register(Category)

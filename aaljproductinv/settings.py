@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'data_importer',
     'accounts',
+    'customers',
     'products',
 ]
 
