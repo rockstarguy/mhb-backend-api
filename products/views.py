@@ -143,16 +143,30 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
     """
     A view to handle QuotationRequest creation along with multiple QuotationItems.
     """
-    queryset = QuotationRequest.objects.all()
+    queryset = QuotationRequest.objects.all().prefetch_related('items__product', 'customer')
     serializer_class = QuotationRequestSerializer
+    permission_classes = [IsAuthenticated]
+
+    def list(self, request, *args, **kwargs):
+        """
+        Override the list method to customize response.
+        """
+        queryset = self.filter_queryset(self.get_queryset())
+
+        # Use pagination if available
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
     def create(self, request, *args, **kwargs):
-        # Extract QuotationRequest data
-        quotation_request_data = {
-            key: value for key, value in request.data.items() if key != 'quotation_items'
-        }
-
-        # Extract QuotationItem data
+        """
+        Create a QuotationRequest with multiple QuotationItems.
+        """
+        quotation_request_data = {key: value for key, value in request.data.items() if key != 'quotation_items'}
         quotation_items_data = request.data.get('quotation_items', [])
 
         # Validate and save QuotationRequest
@@ -170,9 +184,67 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
             else:
                 errors.append(item_serializer.errors)
 
-        # Handle any errors during QuotationItem creation
         if errors:
             return Response({'quotation_items_errors': errors}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Return the created QuotationRequest with associated QuotationItems
         return Response(quotation_request_serializer.data, status=status.HTTP_201_CREATED)
+
+
+
+# class QuotationRequestViewSet(viewsets.ModelViewSet):
+#     """
+#     A view to handle QuotationRequest creation along with multiple QuotationItems.
+#     """
+#     queryset = QuotationRequest.objects.all()
+#     serializer_class = QuotationRequestSerializer
+#     permission_classes = [IsAuthenticated]
+
+#     # queryset = Product.objects.all()
+#     # serializer_class = ProductSerializer
+#     # pagination_class = ProductPagination
+    
+
+#     def list(self, request, *args, **kwargs):
+#         """
+#         Override the list method to customize response.
+#         """
+#         queryset = self.filter_queryset(self.get_queryset())
+#         page = self.paginate_queryset(queryset)
+#         if page is not None:
+#             serializer = self.get_serializer(page, many=True)
+#             return self.get_paginated_response(serializer.data)
+
+#         serializer = self.get_serializer(queryset, many=True)
+#         return Response(serializer.data)
+
+
+#     def create(self, request, *args, **kwargs):
+#         # Extract QuotationRequest data
+#         quotation_request_data = {
+#             key: value for key, value in request.data.items() if key != 'quotation_items'
+#         }
+
+#         # Extract QuotationItem data
+#         quotation_items_data = request.data.get('quotation_items', [])
+
+#         # Validate and save QuotationRequest
+#         quotation_request_serializer = self.get_serializer(data=quotation_request_data)
+#         quotation_request_serializer.is_valid(raise_exception=True)
+#         quotation_request = quotation_request_serializer.save()
+
+#         # Validate and save each QuotationItem
+#         errors = []
+#         for item_data in quotation_items_data:
+#             item_data['quotation_request'] = quotation_request.id  # Link item to the QuotationRequest
+#             item_serializer = QuotationItemSerializer(data=item_data)
+#             if item_serializer.is_valid():
+#                 item_serializer.save()
+#             else:
+#                 errors.append(item_serializer.errors)
+
+#         # Handle any errors during QuotationItem creation
+#         if errors:
+#             return Response({'quotation_items_errors': errors}, status=status.HTTP_400_BAD_REQUEST)
+
+#         # Return the created QuotationRequest with associated QuotationItems
+#         return Response(quotation_request_serializer.data, status=status.HTTP_201_CREATED)

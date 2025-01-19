@@ -34,67 +34,95 @@ class LowStockProductSerializer(serializers.ModelSerializer):
         fields = '__all__'
         depth = 1 
 
+class CustomerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Customer
+        fields = '__all__'
 
 class QuotationItemSerializer(serializers.ModelSerializer):
+    product = ProductSerializer(read_only=True)  # Include full product details
+    product_id = serializers.PrimaryKeyRelatedField(
+        queryset=Product.objects.all(), source='product', write_only=True
+    )
+
     class Meta:
         model = QuotationItem
-        fields = ['id', 'quotation_request', 'product', 'quantity', 'unit_price', 'subtotal']
-        read_only_fields = ['id', 'subtotal']  # `subtotal` is calculated, so it's read-only
-
-    def validate(self, data):
-        """
-        Custom validation for QuotationItem.
-        """
-        if data['quantity'] <= 0:
-            raise serializers.ValidationError({'quantity': 'Quantity must be greater than 0.'})
-        if data['unit_price'] <= 0:
-            raise serializers.ValidationError({'unit_price': 'Unit price must be greater than 0.'})
-        return data
-
+        fields = ['id', 'product', 'product_id', 'quantity', 'unit_price', 'subtotal']
 
 class QuotationRequestSerializer(serializers.ModelSerializer):
-    # Nesting the QuotationItemSerializer
-    quotation_items = serializers.ListSerializer(
-        child=QuotationItemSerializer(),
-        write_only=True,  # Prevent nested items from appearing in the read response
+    customer = CustomerSerializer(read_only=True)  # Include customer details
+    customer_id = serializers.PrimaryKeyRelatedField(
+        queryset=Customer.objects.all(), source='customer', write_only=True
     )
-    customer_reference = serializers.CharField(read_only=True)  # Auto-generated
-    quotation_number = serializers.CharField(read_only=True)    # Auto-generated
+    items = QuotationItemSerializer(many=True, read_only=True)  # Include quotation items
 
     class Meta:
         model = QuotationRequest
-        fields = [
-            'id',
-            'customer',
-            'customer_reference',
-            'quotation_number',
-            'payment_terms',
-            'valid_until',
-            'remarks',
-            'status',
-            'created_at',
-            'updated_at',
-            'quotation_items',  # Nested field
-        ]
-        read_only_fields = ['id', 'customer_reference', 'quotation_number', 'created_at', 'updated_at']
+        fields = ['id', 'customer', 'customer_id', 'quotation_number', 'payment_terms', 'remarks', 'items', 'status', 'valid_until', 'created_at', 'updated_at']
 
-    def create(self, validated_data):
-        """
-        Custom creation method to handle QuotationRequest and associated QuotationItems.
-        """
-        quotation_items_data = validated_data.pop('quotation_items', [])  # Extract nested items
-        quotation_request = QuotationRequest.objects.create(**validated_data)
 
-        # Create associated QuotationItems
-        for item_data in quotation_items_data:
-            QuotationItem.objects.create(quotation_request=quotation_request, **item_data)
 
-        return quotation_request
 
-    def to_representation(self, instance):
-        """
-        Custom representation to include nested QuotationItems in the response.
-        """
-        representation = super().to_representation(instance)
-        representation['quotation_items'] = QuotationItemSerializer(instance.items.all(), many=True).data
-        return representation
+# class QuotationItemSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = QuotationItem
+#         fields = '__all__' # ['id', 'quotation_request', 'product', 'quantity', 'unit_price', 'subtotal']
+#         read_only_fields = ['id', 'subtotal']  # `subtotal` is calculated, so it's read-only
+
+#     def validate(self, data):
+#         """
+#         Custom validation for QuotationItem.
+#         """
+#         if data['quantity'] <= 0:
+#             raise serializers.ValidationError({'quantity': 'Quantity must be greater than 0.'})
+#         if data['unit_price'] <= 0:
+#             raise serializers.ValidationError({'unit_price': 'Unit price must be greater than 0.'})
+#         return data
+
+
+# class QuotationRequestSerializer(serializers.ModelSerializer):
+#     # Nesting the QuotationItemSerializer
+#     quotation_items = serializers.ListSerializer(
+#         child=QuotationItemSerializer(),
+#         write_only=True,  # Prevent nested items from appearing in the read response
+#     )
+#     customer_reference = serializers.CharField(read_only=True)  # Auto-generated
+#     quotation_number = serializers.CharField(read_only=True)    # Auto-generated
+
+#     class Meta:
+#         model = QuotationRequest
+#         fields = [
+#             'id',
+#             'customer',
+#             'customer_reference',
+#             'quotation_number',
+#             'payment_terms',
+#             'valid_until',
+#             'remarks',
+#             'status',
+#             'created_at',
+#             'updated_at',
+#             'quotation_items',  # Nested field
+#         ]
+#         read_only_fields = ['id', 'customer_reference', 'quotation_number', 'created_at', 'updated_at']
+
+#     def create(self, validated_data):
+#         """
+#         Custom creation method to handle QuotationRequest and associated QuotationItems.
+#         """
+#         quotation_items_data = validated_data.pop('quotation_items', [])  # Extract nested items
+#         quotation_request = QuotationRequest.objects.create(**validated_data)
+
+#         # Create associated QuotationItems
+#         for item_data in quotation_items_data:
+#             QuotationItem.objects.create(quotation_request=quotation_request, **item_data)
+
+#         return quotation_request
+
+#     def to_representation(self, instance):
+#         """
+#         Custom representation to include nested QuotationItems in the response.
+#         """
+#         representation = super().to_representation(instance)
+#         representation['quotation_items'] = QuotationItemSerializer(instance.items.all(), many=True).data
+#         return representation
