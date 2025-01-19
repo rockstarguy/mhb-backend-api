@@ -1,5 +1,8 @@
 import uuid
+from django.db.models import Sum
+from datetime import timedelta, date
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User  # Assuming User handles customer accounts
 from datetime import timedelta, date
 
@@ -127,23 +130,28 @@ class QuotationRequest(models.Model):
     )
     remarks = models.TextField(blank=True, null=True, help_text="Additional details or notes for the quotation request")
 
+    # ✅ NEW FIELD: Automatically stores the total quotation amount
+    total_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0.00, editable=False)
+
     def save(self, *args, **kwargs):
-        # Generate unique customer_reference if not already set
         if not self.customer_reference:
             self.customer_reference = f"CR-{uuid.uuid4().hex[:8].upper()}"
-
-        # Generate unique quotation_number if not already set
         if not self.quotation_number:
             self.quotation_number = f"Q-{date.today().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
-
-        # Set default validity (30 days from creation) if not provided
         if not self.valid_until:
             self.valid_until = self.created_at.date() + timedelta(days=30)
-        super().save(*args, **kwargs)
+
+        super().save(*args, **kwargs)  # Save first to get ID before calculating total amount
+
+        # ✅ Calculate the total amount
+        self.total_amount = self.items.aggregate(Sum('subtotal'))['subtotal__sum'] or 0.00
+        super().save(update_fields=['total_amount'])  # Save the updated total amount
 
     def __str__(self):
-        return f"Quotation #{self.quotation_number} by {self.customer.first_name}"
+        return f"Quotation #{self.quotation_number} - {self.customer.first_name} (₱{self.total_amount})"
 
+
+    
 
 class QuotationItem(models.Model):
     quotation_request = models.ForeignKey(QuotationRequest, on_delete=models.CASCADE, related_name='items')
@@ -153,7 +161,7 @@ class QuotationItem(models.Model):
         max_digits=10, decimal_places=2, null=True, blank=True,
         help_text="Price at the time of quotation"
     )
-    subtotal = models.DecimalField(max_digits=10, decimal_places=2, editable=False)
+    subtotal = models.DecimalField(max_digits=10, decimal_places=2, editable=False, default=0.00)
 
     def save(self, *args, **kwargs):
         # Calculate subtotal based on unit price and quantity
@@ -161,10 +169,41 @@ class QuotationItem(models.Model):
             self.subtotal = self.unit_price * self.quantity
         super().save(*args, **kwargs)
 
+        # ✅ Update the total amount in QuotationRequest when adding/updating QuotationItem
+        self.quotation_request.total_amount = self.quotation_request.items.aggregate(Sum('subtotal'))['subtotal__sum'] or 0.00
+        self.quotation_request.save(update_fields=['total_amount'])
+        
     def __str__(self):
-        return f"{self.quantity} x {self.product.name} for Quotation #{self.quotation_request.quotation_number}"
+        return f"{self.quantity} x {self.product.name} - ₱{self.subtotal} for Quotation #{self.quotation_request.quotation_number}"
 
 
+class Payment(models.Model):
+    class PaymentStatus(models.TextChoices):
+        PENDING = 'Pending', _('Pending')
+        COMPLETED = 'Completed', _('Completed')
+        FAILED = 'Failed', _('Failed')
+        REFUNDED = 'Refunded', _('Refunded')
+
+    class PaymentMethod(models.TextChoices):
+        CASH = 'Cash', _('Cash')
+        CREDIT_CARD = 'Credit Card', _('Credit Card')
+        BANK_TRANSFER = 'Bank Transfer', _('Bank Transfer')
+        PAYPAL = 'PayPal', _('PayPal')
+
+    quotation_request = models.ForeignKey(QuotationRequest, on_delete=models.CASCADE, related_name="payments")
+    amount_paid = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.CASH)
+    transaction_reference = models.CharField(max_length=50, unique=True, editable=False)  # Auto-generated
+    payment_status = models.CharField(max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.PENDING)
+    payment_date = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        if not self.transaction_reference:
+            self.transaction_reference = f"PAY-{uuid.uuid4().hex[:12].upper()}"  # Auto-generate reference
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"Payment {self.transaction_reference} - {self.quotation_request.id} - {self.amount_paid}"
 
 
 # class QuotationRequest(models.Model):

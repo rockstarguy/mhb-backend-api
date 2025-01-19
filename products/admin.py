@@ -8,7 +8,7 @@ admin.site.register(InventoryTransaction)
 admin.site.register(UnitOfMeasure)
 admin.site.register(QuotationRequest)
 admin.site.register(QuotationItem)
-
+admin.site.register(Payment)
 
 
 # @admin.register(Category)

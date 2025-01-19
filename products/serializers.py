@@ -47,7 +47,10 @@ class QuotationItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = QuotationItem
-        fields = ['id', 'product', 'product_id', 'quantity', 'unit_price', 'subtotal']
+        # fields = ['id', 'product', 'product_id', 'quantity', 'unit_price', 'subtotal']
+        fields = ['id', 'quotation_request', 'product', 'product_id', 'quantity', 'unit_price', 'subtotal']
+        read_only_fields = ['subtotal']  # Prevent users from setting subtotal manually
+
 
 class QuotationRequestSerializer(serializers.ModelSerializer):
     customer = CustomerSerializer(read_only=True)  # Include customer details
@@ -56,11 +59,27 @@ class QuotationRequestSerializer(serializers.ModelSerializer):
     )
     items = QuotationItemSerializer(many=True, read_only=True)  # Include quotation items
 
+    total_amount = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)  # Auto-calculated
+
+
     class Meta:
         model = QuotationRequest
-        fields = ['id', 'customer', 'customer_id', 'quotation_number', 'payment_terms', 'remarks', 'items', 'status', 'valid_until', 'created_at', 'updated_at']
+        fields = ['id', 'customer', 'customer_id', 'quotation_number', 'payment_terms', 'remarks', 'items', 'status', 'valid_until', 'total_amount', 'created_at', 'updated_at']
 
 
+class PaymentSerializer(serializers.ModelSerializer):
+    quotation_request = QuotationRequestSerializer(read_only=True)  # Get linked quotation request details
+
+    # class Meta:
+    #     model = Payment
+    #     fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'transaction_reference', 'payment_status', 'payment_date']
+    #     read_only_fields = ['transaction_reference']  # Prevent users from setting it manually
+
+
+    class Meta:
+        model = Payment
+        fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'payment_status', 'transaction_reference', 'payment_date']
+        read_only_fields = ['transaction_reference'] 
 
 
 # class QuotationItemSerializer(serializers.ModelSerializer):

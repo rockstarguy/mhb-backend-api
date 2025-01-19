@@ -191,6 +191,16 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
 
 
 
+class PaymentViewSet(viewsets.ModelViewSet):
+    """
+    View to handle payments.
+    """
+    queryset = Payment.objects.all().select_related('quotation_request__customer')  # Optimize query
+    serializer_class = PaymentSerializer
+    permission_classes = [IsAuthenticated]
+
+    
+
 # class QuotationRequestViewSet(viewsets.ModelViewSet):
 #     """
 #     A view to handle QuotationRequest creation along with multiple QuotationItems.

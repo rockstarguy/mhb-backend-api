@@ -7,6 +7,7 @@ from .views import (
     UnitOfMeasureViewSet,
     LowStockProductViewSet,
     QuotationRequestViewSet,
+    PaymentViewSet,
 )
 
 # Create a router and register viewsets
@@ -19,6 +20,7 @@ router.register(r'suppliers', SupplierViewSet, basename='supplier')
 router.register(r'units-of-measure', UnitOfMeasureViewSet, basename='unitofmeasure')
 router.register(r'low-stock-products', LowStockProductViewSet, basename='lowstockproduct')
 router.register(r'quotation-requests', QuotationRequestViewSet, basename='quotationrequest')
+router.register(r'payments', PaymentViewSet, basename='payment')
 
 urlpatterns = [
     path('api/', include(router.urls)),  # Include all router-generated routes under the 'api/' path
