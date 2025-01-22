@@ -1,13 +1,13 @@
+import os
 import uuid
 from django.db.models import Sum
 from datetime import timedelta, date
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.models import User  # Assuming User handles customer accounts
+from django.conf import settings
+from django.contrib.auth.models import User  # User handles customer accounts
 from datetime import timedelta, date
-
 from customers.models import Customer
-
 
 
 class Category(models.Model):
@@ -77,8 +77,25 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    # New Field: 12-Character Unique Product Code
+    product_code = models.CharField(max_length=6, unique=True, blank=True, editable=False)
+    
+
+    def save(self, *args, **kwargs):
+        """Generate a 6-character unique product code before saving."""
+        if not self.product_code:
+            self.product_code = self.generate_product_code()
+        super().save(*args, **kwargs)
+
+    def generate_product_code(self):
+        """Generate a unique 6-character product code."""
+        return uuid.uuid4().hex[:6].upper()  # Generates a random 6-character string
+
     def __str__(self):
-        return self.name
+        return f"{self.name} ({self.product_code})"
+    
+    # def __str__(self):
+    #     return self.name
     
     # @property
     # def is_low_stock(self):
@@ -190,12 +207,28 @@ class Payment(models.Model):
         BANK_TRANSFER = 'Bank Transfer', _('Bank Transfer')
         PAYPAL = 'PayPal', _('PayPal')
 
-    quotation_request = models.ForeignKey(QuotationRequest, on_delete=models.CASCADE, related_name="payments")
+    quotation_request = models.ForeignKey(
+        'QuotationRequest', on_delete=models.CASCADE, related_name="payments"
+    )
     amount_paid = models.DecimalField(max_digits=10, decimal_places=2)
-    payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.CASH)
-    transaction_reference = models.CharField(max_length=50, unique=True, editable=False)  # Auto-generated
-    payment_status = models.CharField(max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.PENDING)
+    payment_method = models.CharField(
+        max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.CASH
+    )
+    transaction_reference = models.CharField(
+        max_length=50, unique=True, editable=False
+    )  # Auto-generated
+    payment_status = models.CharField(
+        max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.PENDING
+    )
     payment_date = models.DateTimeField(auto_now_add=True)
+    
+    # New Field: Proof of Payment
+    proof_of_payment = models.FileField(
+        upload_to='proof_of_payment/',  # Store in 'proof_of_payment/' inside MEDIA_ROOT
+        blank=True,
+        null=True,
+        help_text="Upload a proof of payment (receipt, transaction screenshot, etc.)"
+    )
 
     def save(self, *args, **kwargs):
         if not self.transaction_reference:
@@ -205,6 +238,23 @@ class Payment(models.Model):
     def __str__(self):
         return f"Payment {self.transaction_reference} - {self.quotation_request.id} - {self.amount_paid}"
 
+
+class Notes(models.Model):
+    """
+    Model for adding notes/comments between admin and customers for payments.
+    """
+    payment = models.ForeignKey(
+        Payment, on_delete=models.CASCADE, related_name="notes"
+    )
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, help_text="User who posted the note"
+    )
+    message = models.TextField(help_text="Note message")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Note by {self.user.username} on Payment {self.payment.transaction_reference}"
+    
 
 # class QuotationRequest(models.Model):
 #     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="quotations")

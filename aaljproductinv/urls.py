@@ -9,15 +9,12 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('accounts.urls')),
     path('', include('products.urls')),
-    # path('api/', include('customer.urls')),
+    path('', include('customers.urls')),
     # path('api/', include('order.urls')),
     # path(r'api-token-auth/', obtain_jwt_token),
     # path(r'api-token-refresh/', refresh_jwt_token),
 ]
 
+# Serve media files during development
 if settings.DEBUG:
-        urlpatterns += static(settings.MEDIA_URL,
-                              document_root=settings.MEDIA_ROOT)
-
-
-
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
