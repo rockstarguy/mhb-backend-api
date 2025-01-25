@@ -33,6 +33,11 @@ class UserSerializer(serializers.ModelSerializer):
         return user
 
 class UserInfoSerializer(serializers.ModelSerializer):
+    groups = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'first_name', 'last_name']
+        fields = ['id', 'username', 'email', 'first_name', 'last_name', 'groups']
+
+    def get_groups(self, obj):
+        return list(obj.groups.values_list('name', flat=True))

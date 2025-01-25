@@ -1,78 +1,842 @@
-UNITS_OF_MEASURE = [
-    ("mg", "Milligram"),
-    ("g", "Gram"),
-    ("kg", "Kilogram"),
-    ("µg", "Microgram"),
-    ("t", "Ton"),
-    ("mL", "Milliliter"),
-    ("L", "Liter"),
-    ("cc", "Cubic Centimeter"),
-    ("m³", "Cubic Meter"),
-    ("fl oz", "Fluid Ounce"),
-    ("pt", "Pint"),
-    ("qt", "Quart"),
-    ("gal", "Gallon"),
-    ("bbl", "Barrel"),
-    ("mm", "Millimeter"),
-    ("cm", "Centimeter"),
-    ("m", "Meter"),
-    ("in", "Inch"),
-    ("ft", "Foot"),
-    ("yd", "Yard"),
-    ("mm²", "Square Millimeter"),
-    ("cm²", "Square Centimeter"),
-    ("m²", "Square Meter"),
-    ("in²", "Square Inch"),
-    ("ft²", "Square Foot"),
-    ("each", "Unit"),
-    ("pc", "Piece"),
-    ("pkt", "Packet"),
-    ("nos", "Numbers"),
-    ("dz", "Dozen"),
-    ("pr", "Pair"),
-    ("gross", "Gross"),
-    ("k", "Thousand"),
-    ("%", "Percentage"),
-    ("ppm", "Parts per Million"),
-    ("mg/L", "Milligrams per Liter"),
-    ("µg/dL", "Micrograms per Deciliter"),
-    ("mol/L", "Mole per Liter"),
-    ("s", "Second"),
-    ("min", "Minute"),
-    ("h", "Hour"),
-    ("d", "Day"),
-    ("wk", "Week"),
-    ("mo", "Month"),
-    ("yr", "Year"),
-    ("°C", "Degree Celsius"),
-    ("°F", "Degree Fahrenheit"),
-    ("K", "Kelvin"),
-    ("Pa", "Pascal"),
-    ("bar", "Bar"),
-    ("atm", "Atmosphere"),
-    ("mmHg", "Millimeters of Mercury"),
-    ("psi", "Pounds per Square Inch"),
-    ("J", "Joule"),
-    ("kJ", "Kilojoule"),
-    ("cal", "Calorie"),
-    ("kcal", "Kilocalorie"),
-    ("IU", "International Unit"),
-    ("gtt", "Drops"),
-    ("amp", "Ampoule"),
-    ("sachet", "Sachet"),
-    ("strip", "Strip"),
-    ("vial", "Vial"),
-    ("tube", "Tube"),
-    ("cap", "Capsule"),
-    ("tab", "Tablet"),
-    ("btl", "Bottle"),
-    ("box", "Box"),
-    ("ctn", "Carton"),
-    ("bp", "Blister Pack"),
-    ("batch", "Batch"),
-    ("roll", "Roll"),
-    ("pack", "Pack"),
-    ("bag", "Bag"),
-    ("jar", "Jar"),
-    ("syringe", "Syringe"),
+[
+    {
+        "Name":"ACETYLCYSTEINE",
+        "Description":"ACETYLCYSTEINE"
+    },
+    {
+        "Name":"ACICLOVIR",
+        "Description":"ACICLOVIR"
+    },
+    {
+        "Name":"ALBENDAZOLE",
+        "Description":"ALBENDAZOLE"
+    },
+    {
+        "Name":"ALLOPURINOL",
+        "Description":"ALLOPURINOL"
+    },
+    {
+        "Name":"AMBROXOL",
+        "Description":"AMBROXOL"
+    },
+    {
+        "Name":"AMIKASIN",
+        "Description":"AMIKASIN"
+    },
+    {
+        "Name":"AMLODIPINE",
+        "Description":"AMLODIPINE"
+    },
+    {
+        "Name":"AMOXICILLIN",
+        "Description":"AMOXICILLIN"
+    },
+    {
+        "Name":"AMPICILLIN",
+        "Description":"AMPICILLIN"
+    },
+    {
+        "Name":"AMPICILLIN + SULBACTAM",
+        "Description":"AMPICILLIN + SULBACTAM"
+    },
+    {
+        "Name":"ANTACID",
+        "Description":"ANTACID"
+    },
+    {
+        "Name":"ANTI-TUBERCULOSIS",
+        "Description":"ANTI-TUBERCULOSIS"
+    },
+    {
+        "Name":"ASCORBIC ACID",
+        "Description":"ASCORBIC ACID"
+    },
+    {
+        "Name":"ASPIRIN",
+        "Description":"ASPIRIN"
+    },
+    {
+        "Name":"ASTROPINE",
+        "Description":"ASTROPINE"
+    },
+    {
+        "Name":"ATENOLOL",
+        "Description":"ATENOLOL"
+    },
+    {
+        "Name":"ATORVASTATIN",
+        "Description":"ATORVASTATIN"
+    },
+    {
+        "Name":"AZITHROMYCIN",
+        "Description":"AZITHROMYCIN"
+    },
+    {
+        "Name":"BACILLUS CALUSI",
+        "Description":"BACILLUS CALUSI"
+    },
+    {
+        "Name":"BACLOFEN",
+        "Description":"BACLOFEN"
+    },
+    {
+        "Name":"BANDAGE",
+        "Description":"BANDAGE"
+    },
+    {
+        "Name":"BETAHISTINE",
+        "Description":"BETAHISTINE"
+    },
+    {
+        "Name":"BETAMETHASONE",
+        "Description":"BETAMETHASONE"
+    },
+    {
+        "Name":"BISACODYL",
+        "Description":"BISACODYL"
+    },
+    {
+        "Name":"BISOPROLOL",
+        "Description":"BISOPROLOL"
+    },
+    {
+        "Name":"BROMHEXINE",
+        "Description":"BROMHEXINE"
+    },
+    {
+        "Name":"BUDESONIDE",
+        "Description":"BUDESONIDE"
+    },
+    {
+        "Name":"BUPIVACAINE",
+        "Description":"BUPIVACAINE"
+    },
+    {
+        "Name":"CALCIUM CARBONATE",
+        "Description":"CALCIUM CARBONATE"
+    },
+    {
+        "Name":"CANDESARTAN",
+        "Description":"CANDESARTAN"
+    },
+    {
+        "Name":"CAPTOPRIL",
+        "Description":"CAPTOPRIL"
+    },
+    {
+        "Name":"CARBAMAZEPINE",
+        "Description":"CARBAMAZEPINE"
+    },
+    {
+        "Name":"CARBOCISTEINE",
+        "Description":"CARBOCISTEINE"
+    },
+    {
+        "Name":"CARVEDILOL",
+        "Description":"CARVEDILOL"
+    },
+    {
+        "Name":"CEFACLOR",
+        "Description":"CEFACLOR"
+    },
+    {
+        "Name":"CEFALEXIN",
+        "Description":"CEFALEXIN"
+    },
+    {
+        "Name":"CEFAZOLIN",
+        "Description":"CEFAZOLIN"
+    },
+    {
+        "Name":"CEFIXIME",
+        "Description":"CEFIXIME"
+    },
+    {
+        "Name":"CEFTRIAXONE",
+        "Description":"CEFTRIAXONE"
+    },
+    {
+        "Name":"CEFUROXIME",
+        "Description":"CEFUROXIME"
+    },
+    {
+        "Name":"CELECOXIB",
+        "Description":"CELECOXIB"
+    },
+    {
+        "Name":"CETIRIZINE",
+        "Description":"CETIRIZINE"
+    },
+    {
+        "Name":"CETRIAXONE",
+        "Description":"CETRIAXONE"
+    },
+    {
+        "Name":"CHLORPHENAMINE",
+        "Description":"CHLORPHENAMINE"
+    },
+    {
+        "Name":"CHLORPHENERAMIN MALEATE",
+        "Description":"CHLORPHENERAMIN MALEATE"
+    },
+    {
+        "Name":"CHROMIC SUTURES",
+        "Description":"CHROMIC SUTURES"
+    },
+    {
+        "Name":"CINNARIZINE",
+        "Description":"CINNARIZINE"
+    },
+    {
+        "Name":"CIPROFLOXACIN",
+        "Description":"CIPROFLOXACIN"
+    },
+    {
+        "Name":"CITICOLINE",
+        "Description":"CITICOLINE"
+    },
+    {
+        "Name":"CLARITHROMYCIN",
+        "Description":"CLARITHROMYCIN"
+    },
+    {
+        "Name":"CLINDAMYCIN",
+        "Description":"CLINDAMYCIN"
+    },
+    {
+        "Name":"CLOBETASOL",
+        "Description":"CLOBETASOL"
+    },
+    {
+        "Name":"CLONIDINE",
+        "Description":"CLONIDINE"
+    },
+    {
+        "Name":"CLOPIDOGREL",
+        "Description":"CLOPIDOGREL"
+    },
+    {
+        "Name":"CLOTRIMAZOLE",
+        "Description":"CLOTRIMAZOLE"
+    },
+    {
+        "Name":"CLOXACILLIN",
+        "Description":"CLOXACILLIN"
+    },
+    {
+        "Name":"CO-AMOXICLAV",
+        "Description":"CO-AMOXICLAV"
+    },
+    {
+        "Name":"COLCHICINE",
+        "Description":"COLCHICINE"
+    },
+    {
+        "Name":"COLOSTOMY BAG",
+        "Description":"COLOSTOMY BAG"
+    },
+    {
+        "Name":"COTRIMOXAZOLE",
+        "Description":"COTRIMOXAZOLE"
+    },
+    {
+        "Name":"DENTAL NEEDLES",
+        "Description":"DENTAL NEEDLES"
+    },
+    {
+        "Name":"DENTAL SUPPLY",
+        "Description":"DENTAL SUPPLY"
+    },
+    {
+        "Name":"DICYCLOVERINE",
+        "Description":"DICYCLOVERINE"
+    },
+    {
+        "Name":"DILTIAZEM",
+        "Description":"DILTIAZEM"
+    },
+    {
+        "Name":"DIPHENHYDRAMINE",
+        "Description":"DIPHENHYDRAMINE"
+    },
+    {
+        "Name":"DIPLOFENAC",
+        "Description":"DIPLOFENAC"
+    },
+    {
+        "Name":"DISPOSSABLE SYRINGE",
+        "Description":"DISPOSSABLE SYRINGE"
+    },
+    {
+        "Name":"DOBUTAMINE",
+        "Description":"DOBUTAMINE"
+    },
+    {
+        "Name":"DOMPERIDONE",
+        "Description":"DOMPERIDONE"
+    },
+    {
+        "Name":"EDTA Blood Collection Tube",
+        "Description":"EDTA Blood Collection Tube"
+    },
+    {
+        "Name":"ENALAPRIL MALEATE",
+        "Description":"ENALAPRIL MALEATE"
+    },
+    {
+        "Name":"EPINEPHRINE",
+        "Description":"EPINEPHRINE"
+    },
+    {
+        "Name":"EPOETIN ALFA",
+        "Description":"EPOETIN ALFA"
+    },
+    {
+        "Name":"ERYTHROMYCIN",
+        "Description":"ERYTHROMYCIN"
+    },
+    {
+        "Name":"ESOMEPRAZOLE",
+        "Description":"ESOMEPRAZOLE"
+    },
+    {
+        "Name":"ETHAMBUTOL",
+        "Description":"ETHAMBUTOL"
+    },
+    {
+        "Name":"ETORICOXIB",
+        "Description":"ETORICOXIB"
+    },
+    {
+        "Name":"EVENING PRIMEROSE",
+        "Description":"EVENING PRIMEROSE"
+    },
+    {
+        "Name":"FEBUXOSTAT",
+        "Description":"FEBUXOSTAT"
+    },
+    {
+        "Name":"FERROUS IRON",
+        "Description":"FERROUS IRON"
+    },
+    {
+        "Name":"FERROUS SULFATE & FOLIC ACID",
+        "Description":"FERROUS SULFATE & FOLIC ACID"
+    },
+    {
+        "Name":"FINASTERIDE",
+        "Description":"FINASTERIDE"
+    },
+    {
+        "Name":"FOLEY CATHETER",
+        "Description":"FOLEY CATHETER"
+    },
+    {
+        "Name":"FOLIC ACID",
+        "Description":"FOLIC ACID"
+    },
+    {
+        "Name":"FUROSEMIDE",
+        "Description":"FUROSEMIDE"
+    },
+    {
+        "Name":"FUSIDIC ACID",
+        "Description":"FUSIDIC ACID"
+    },
+    {
+        "Name":"GABAPENTIN",
+        "Description":"GABAPENTIN"
+    },
+    {
+        "Name":"GAUZE SPONGE",
+        "Description":"GAUZE SPONGE"
+    },
+    {
+        "Name":"GENTAMICIN",
+        "Description":"GENTAMICIN"
+    },
+    {
+        "Name":"GLICLAZIDE",
+        "Description":"GLICLAZIDE"
+    },
+    {
+        "Name":"GLIMEPIRIDE",
+        "Description":"GLIMEPIRIDE"
+    },
+    {
+        "Name":"GLOVES",
+        "Description":"GLOVES"
+    },
+    {
+        "Name":"GLUCOMETER",
+        "Description":"GLUCOMETER"
+    },
+    {
+        "Name":"GLUCOMETER STRIPS",
+        "Description":"GLUCOMETER STRIPS"
+    },
+    {
+        "Name":"GUAI + PHENYL + CHLORPHEN",
+        "Description":"GUAI + PHENYL + CHLORPHEN"
+    },
+    {
+        "Name":"GUIAFENESIN",
+        "Description":"GUIAFENESIN"
+    },
+    {
+        "Name":"HYDROCORTISONE",
+        "Description":"HYDROCORTISONE"
+    },
+    {
+        "Name":"HYDROGEN PEROXIDE",
+        "Description":"HYDROGEN PEROXIDE"
+    },
+    {
+        "Name":"HYOSCINE",
+        "Description":"HYOSCINE"
+    },
+    {
+        "Name":"HYPODERMIC NEEDLE",
+        "Description":"HYPODERMIC NEEDLE"
+    },
+    {
+        "Name":"HYPROMELLOSE",
+        "Description":"HYPROMELLOSE"
+    },
+    {
+        "Name":"IBUPROFEN",
+        "Description":"IBUPROFEN"
+    },
+    {
+        "Name":"ICE GEL",
+        "Description":"ICE GEL"
+    },
+    {
+        "Name":"INFUSION SET",
+        "Description":"INFUSION SET"
+    },
+    {
+        "Name":"INJECTABLES",
+        "Description":"INJECTABLES"
+    },
+    {
+        "Name":"INSULIN SYRINGE",
+        "Description":"INSULIN SYRINGE"
+    },
+    {
+        "Name":"IRON",
+        "Description":"IRON"
+    },
+    {
+        "Name":"IRON SUCROSE",
+        "Description":"IRON SUCROSE"
+    },
+    {
+        "Name":"ISOSORBIDE",
+        "Description":"ISOSORBIDE"
+    },
+    {
+        "Name":"IV CANNULA",
+        "Description":"IV CANNULA"
+    },
+    {
+        "Name":"KETOANALOGUE",
+        "Description":"KETOANALOGUE"
+    },
+    {
+        "Name":"KETOCONAZOLE",
+        "Description":"KETOCONAZOLE"
+    },
+    {
+        "Name":"KETOROLAC",
+        "Description":"KETOROLAC"
+    },
+    {
+        "Name":"LACTULOSE",
+        "Description":"LACTULOSE"
+    },
+    {
+        "Name":"LAGUNDI",
+        "Description":"LAGUNDI"
+    },
+    {
+        "Name":"LANCET",
+        "Description":"LANCET"
+    },
+    {
+        "Name":"LEVOCETIRIZINE",
+        "Description":"LEVOCETIRIZINE"
+    },
+    {
+        "Name":"LEVOFLOXACIN",
+        "Description":"LEVOFLOXACIN"
+    },
+    {
+        "Name":"LEVOTHYROXINE",
+        "Description":"LEVOTHYROXINE"
+    },
+    {
+        "Name":"LIDOCAINE",
+        "Description":"LIDOCAINE"
+    },
+    {
+        "Name":"LOPERAMIDE",
+        "Description":"LOPERAMIDE"
+    },
+    {
+        "Name":"LORATADINE",
+        "Description":"LORATADINE"
+    },
+    {
+        "Name":"LOSARTAN",
+        "Description":"LOSARTAN"
+    },
+    {
+        "Name":"LUBRICATNG JELLY",
+        "Description":"LUBRICATNG JELLY"
+    },
+    {
+        "Name":"MACROSET ( INFUSION SET )",
+        "Description":"MACROSET ( INFUSION SET )"
+    },
+    {
+        "Name":"MEBENDAZOLE",
+        "Description":"MEBENDAZOLE"
+    },
+    {
+        "Name":"MEDICAL KITS",
+        "Description":"MEDICAL KITS"
+    },
+    {
+        "Name":"MEFENAMIC ACID",
+        "Description":"MEFENAMIC ACID"
+    },
+    {
+        "Name":"MELOXICAM",
+        "Description":"MELOXICAM"
+    },
+    {
+        "Name":"MEROPENEM",
+        "Description":"MEROPENEM"
+    },
+    {
+        "Name":"METFORMIN",
+        "Description":"METFORMIN"
+    },
+    {
+        "Name":"METHYLDOPA",
+        "Description":"METHYLDOPA"
+    },
+    {
+        "Name":"METOPROLOL TARTATE",
+        "Description":"METOPROLOL TARTATE"
+    },
+    {
+        "Name":"METROCLOPRAMIDE",
+        "Description":"METROCLOPRAMIDE"
+    },
+    {
+        "Name":"METRONIDAZOLE",
+        "Description":"METRONIDAZOLE"
+    },
+    {
+        "Name":"MICONAZOLE NITRATE",
+        "Description":"MICONAZOLE NITRATE"
+    },
+    {
+        "Name":"MONTELUKAST SODIUM",
+        "Description":"MONTELUKAST SODIUM"
+    },
+    {
+        "Name":"MONTELUKAST+LEVOCETIRIZINE",
+        "Description":"MONTELUKAST+LEVOCETIRIZINE"
+    },
+    {
+        "Name":"MULTIVITAMINS",
+        "Description":"MULTIVITAMINS"
+    },
+    {
+        "Name":"Multivitamins 50ml SYRUP MYRET",
+        "Description":"Multivitamins 50ml SYRUP MYRET"
+    },
+    {
+        "Name":"MUPIROCIN",
+        "Description":"MUPIROCIN"
+    },
+    {
+        "Name":"NAPROXEN SODIUM",
+        "Description":"NAPROXEN SODIUM"
+    },
+    {
+        "Name":"NASAL CANNULA",
+        "Description":"NASAL CANNULA"
+    },
+    {
+        "Name":"NEBULIZER",
+        "Description":"NEBULIZER"
+    },
+    {
+        "Name":"NG TUBE - NON MEDICAL",
+        "Description":"NG TUBE - NON MEDICAL"
+    },
+    {
+        "Name":"NIFEDIPINE",
+        "Description":"NIFEDIPINE"
+    },
+    {
+        "Name":"NITROFURANTOIN",
+        "Description":"NITROFURANTOIN"
+    },
+    {
+        "Name":"NON MEDICAL SUPPLY",
+        "Description":"NON MEDICAL SUPPLY"
+    },
+    {
+        "Name":"NORFLOXACIN",
+        "Description":"NORFLOXACIN"
+    },
+    {
+        "Name":"OB PRODUCTS",
+        "Description":"OB PRODUCTS"
+    },
+    {
+        "Name":"OMEGA - 3 FISH OIL",
+        "Description":"OMEGA - 3 FISH OIL"
+    },
+    {
+        "Name":"OMEPRAZOLE",
+        "Description":"OMEPRAZOLE"
+    },
+    {
+        "Name":"Omeprazole 40mg vials OPREX",
+        "Description":"Omeprazole 40mg vials OPREX"
+    },
+    {
+        "Name":"ORAL CONTRACEPTIVE (COC)",
+        "Description":"ORAL CONTRACEPTIVE (COC)"
+    },
+    {
+        "Name":"ORS",
+        "Description":"ORS"
+    },
+    {
+        "Name":"Others",
+        "Description":"Others"
+    },
+    {
+        "Name":"OXYGEN TANK",
+        "Description":"OXYGEN TANK"
+    },
+    {
+        "Name":"PANTOPRAZOLE",
+        "Description":"PANTOPRAZOLE"
+    },
+    {
+        "Name":"PARA\/PHENYL\/ CHLORPHE MALEATE",
+        "Description":"PARA\/PHENYL\/ CHLORPHE MALEATE"
+    },
+    {
+        "Name":"PARACETAMOL",
+        "Description":"PARACETAMOL"
+    },
+    {
+        "Name":"PHENYLPROPANOLAMINE",
+        "Description":"PHENYLPROPANOLAMINE"
+    },
+    {
+        "Name":"PIROXICAM",
+        "Description":"PIROXICAM"
+    },
+    {
+        "Name":"POLY + NEO + DEXA EARDROPS",
+        "Description":"POLY + NEO + DEXA EARDROPS"
+    },
+    {
+        "Name":"POLY + NEO + DEXA EYEDROPS",
+        "Description":"POLY + NEO + DEXA EYEDROPS"
+    },
+    {
+        "Name":"POTASSIUM CHLORIDE",
+        "Description":"POTASSIUM CHLORIDE"
+    },
+    {
+        "Name":"POVIDONE IODINE",
+        "Description":"POVIDONE IODINE"
+    },
+    {
+        "Name":"PREDNISONE",
+        "Description":"PREDNISONE"
+    },
+    {
+        "Name":"PREGABALIN",
+        "Description":"PREGABALIN"
+    },
+    {
+        "Name":"PREGNANCY TEST",
+        "Description":"PREGNANCY TEST"
+    },
+    {
+        "Name":"PROBIOTIC BACILLUS CLAUSI",
+        "Description":"PROBIOTIC BACILLUS CLAUSI"
+    },
+    {
+        "Name":"PROLENE SUTURES",
+        "Description":"PROLENE SUTURES"
+    },
+    {
+        "Name":"PROPRANOLOL",
+        "Description":"PROPRANOLOL"
+    },
+    {
+        "Name":"RANITIDINE",
+        "Description":"RANITIDINE"
+    },
+    {
+        "Name":"RIFAMPICIN",
+        "Description":"RIFAMPICIN"
+    },
+    {
+        "Name":"ROSUVASTATIN",
+        "Description":"ROSUVASTATIN"
+    },
+    {
+        "Name":"SALBUTAMOL",
+        "Description":"SALBUTAMOL"
+    },
+    {
+        "Name":"SAMBONG",
+        "Description":"SAMBONG"
+    },
+    {
+        "Name":"SEVELAMER CARBONATE",
+        "Description":"SEVELAMER CARBONATE"
+    },
+    {
+        "Name":"SILDENAFIL CITRATE",
+        "Description":"SILDENAFIL CITRATE"
+    },
+    {
+        "Name":"SILVER SULFADIAZINE",
+        "Description":"SILVER SULFADIAZINE"
+    },
+    {
+        "Name":"SIMVASTATIN",
+        "Description":"SIMVASTATIN"
+    },
+    {
+        "Name":"SITAGLIPTIN",
+        "Description":"SITAGLIPTIN"
+    },
+    {
+        "Name":"SOAP QOUTATION",
+        "Description":"SOAP QOUTATION"
+    },
+    {
+        "Name":"SODIUM ASCORBATE +ZINC",
+        "Description":"SODIUM ASCORBATE +ZINC"
+    },
+    {
+        "Name":"SPIRONOLACTONE",
+        "Description":"SPIRONOLACTONE"
+    },
+    {
+        "Name":"STERILE WATER",
+        "Description":"STERILE WATER"
+    },
+    {
+        "Name":"Stocks",
+        "Description":"Stocks"
+    },
+    {
+        "Name":"SUCTION CATHETER",
+        "Description":"SUCTION CATHETER"
+    },
+    {
+        "Name":"SULTAMICILLIN",
+        "Description":"SULTAMICILLIN"
+    },
+    {
+        "Name":"SUPPLEMENTS",
+        "Description":"SUPPLEMENTS"
+    },
+    {
+        "Name":"SURGICAL BLADES",
+        "Description":"SURGICAL BLADES"
+    },
+    {
+        "Name":"SURGICAL GLOVES",
+        "Description":"SURGICAL GLOVES"
+    },
+    {
+        "Name":"SURGICAL MASK",
+        "Description":"SURGICAL MASK"
+    },
+    {
+        "Name":"SURGICAL SCISSOR",
+        "Description":"SURGICAL SCISSOR"
+    },
+    {
+        "Name":"SURGICAL TAPES",
+        "Description":"SURGICAL TAPES"
+    },
+    {
+        "Name":"TELMISARTAN",
+        "Description":"TELMISARTAN"
+    },
+    {
+        "Name":"THERMOMETERS",
+        "Description":"THERMOMETERS"
+    },
+    {
+        "Name":"TOBRAMYCIN",
+        "Description":"TOBRAMYCIN"
+    },
+    {
+        "Name":"TOOTHBRUSH",
+        "Description":"TOOTHBRUSH"
+    },
+    {
+        "Name":"TOOTHPASTE",
+        "Description":"TOOTHPASTE"
+    },
+    {
+        "Name":"TRAMADOL",
+        "Description":"TRAMADOL"
+    },
+    {
+        "Name":"TRIMETAZIDINE",
+        "Description":"TRIMETAZIDINE"
+    },
+    {
+        "Name":"TRUST ESTRADIOL+LEVONORGESTREL",
+        "Description":"TRUST ESTRADIOL+LEVONORGESTREL"
+    },
+    {
+        "Name":"ULTRASOUND GELL",
+        "Description":"ULTRASOUND GELL"
+    },
+    {
+        "Name":"URSODEOXYCHOLIC ACID",
+        "Description":"URSODEOXYCHOLIC ACID"
+    },
+    {
+        "Name":"uURSODEOXYCHOLIC",
+        "Description":"uURSODEOXYCHOLIC"
+    },
+    {
+        "Name":"VITAMIN B COMPLEX",
+        "Description":"VITAMIN B COMPLEX"
+    },
+    {
+        "Name":"VITAMIN E",
+        "Description":"VITAMIN E"
+    },
+    {
+        "Name":"VITAMIN K",
+        "Description":"VITAMIN K"
+    },
+    {
+        "Name":"ZINC SULFATE",
+        "Description":"ZINC SULFATE"
+    }
 ]

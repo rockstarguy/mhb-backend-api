@@ -199,7 +199,49 @@ class PaymentViewSet(viewsets.ModelViewSet):
     serializer_class = PaymentSerializer
     permission_classes = [IsAuthenticated]
 
-    
+
+
+class NotesViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint to create and retrieve payment notes.
+    """
+    queryset = Notes.objects.all().order_by('-created_at')  # Latest first
+    serializer_class = NotesSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        """
+        Automatically assigns the logged-in user to the note.
+        """
+        serializer.save(user=self.request.user)
+
+   
+    def by_payment(self, request):
+        """
+        Get notes filtered by payment_id.
+        Example: /api/notes/by_payment/?payment_id=1
+        """
+        payment_id = request.query_params.get('payment_id')
+        if not payment_id:
+            return Response({"error": "payment_id is required"}, status=400)
+
+        notes = self.queryset.filter(payment_id=payment_id)
+        serializer = self.get_serializer(notes, many=True)
+        return Response(serializer.data)
+
+
+# class OrderNotesHistoryRetrieveSet(viewsets.ModelViewSet):
+#     serializer_class = NotesSerializer
+#     permission_classes = [IsAuthenticated]
+
+#     def get(self, request):
+#         # print(request.query_params.get('order_id'))
+#         queryset = OrderNotesHistory.objects.filter(order=request.query_params.get('order_id')).order_by('-created')
+
+#         # print(queryset)
+
+#         serializer = self.serializer_class(queryset, many=True)
+#         return Response(serializer.data)
 
 # class QuotationRequestViewSet(viewsets.ModelViewSet):
 #     """

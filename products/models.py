@@ -78,18 +78,18 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     # New Field: 12-Character Unique Product Code
-    product_code = models.CharField(max_length=6, unique=True, blank=True, editable=False)
-    
+    product_code = models.CharField(max_length=6, unique=True, blank=True, null=True, editable=False)
+    fda_cpr = models.CharField(max_length=25, blank=True, null=True, editable=False)
 
-    def save(self, *args, **kwargs):
-        """Generate a 6-character unique product code before saving."""
-        if not self.product_code:
-            self.product_code = self.generate_product_code()
-        super().save(*args, **kwargs)
+    # def save(self, *args, **kwargs):
+    #     """Generate a 6-character unique product code before saving."""
+    #     if not self.product_code:
+    #         self.product_code = self.generate_product_code()
+    #     super().save(*args, **kwargs)
 
-    def generate_product_code(self):
-        """Generate a unique 6-character product code."""
-        return uuid.uuid4().hex[:6].upper()  # Generates a random 6-character string
+    # def generate_product_code(self):
+    #     """Generate a unique 6-character product code."""
+    #     return uuid.uuid4().hex[:6].upper()  # Generates a random 6-character string
 
     def __str__(self):
         return f"{self.name} ({self.product_code})"

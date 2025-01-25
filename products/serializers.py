@@ -82,6 +82,17 @@ class PaymentSerializer(serializers.ModelSerializer):
         read_only_fields = ['transaction_reference'] 
 
 
+class NotesSerializer(serializers.ModelSerializer):
+    user_name = serializers.ReadOnlyField(source='user.username')  # Display the user’s name
+
+    class Meta:
+        model = Notes
+        fields = ['id', 'payment', 'user', 'user_name', 'message', 'created_at']
+        read_only_fields = ['id', 'created_at']
+
+
+
+
 # class QuotationItemSerializer(serializers.ModelSerializer):
 #     class Meta:
 #         model = QuotationItem
