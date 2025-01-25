@@ -1,3 +1,4 @@
+from rest_framework import generics, filters
 from rest_framework.views import APIView  # Correct import
 from rest_framework import viewsets, status
 from rest_framework.response import Response
@@ -228,6 +229,24 @@ class NotesViewSet(viewsets.ModelViewSet):
         notes = self.queryset.filter(payment_id=payment_id)
         serializer = self.get_serializer(notes, many=True)
         return Response(serializer.data)
+
+
+#########################################
+###### Customer Views ###################
+#########################################
+
+class ProductCustomerPagination(PageNumberPagination):
+    page_size = 10  # Show 10 products per page
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+
+class ProductCustomerListViewSet(viewsets.ModelViewSet):
+    serializer_class = ProductCustomerListSerializer
+    queryset = Product.objects.select_related('category', 'supplier', 'units_of_measure').all()
+    pagination_class = ProductPagination
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['product_code']
+    permission_classes = [IsAuthenticated]
 
 
 # class OrderNotesHistoryRetrieveSet(viewsets.ModelViewSet):

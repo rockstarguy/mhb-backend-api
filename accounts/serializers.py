@@ -17,7 +17,7 @@ class LoginSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['username', 'is_staff',
+        fields = ['id', 'username', 'is_staff',
                   'password', 'first_name', 'last_name']
         extra_kwargs = {'password': {'write_only': True}}
 

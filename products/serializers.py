@@ -91,8 +91,29 @@ class NotesSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at']
 
 
+#########################################
+###### Customer Serializer ##############
+#########################################
 
+class ProductCustomerListSerializer(serializers.ModelSerializer):
+    category_name = serializers.SerializerMethodField()
+    supplier_name = serializers.SerializerMethodField()
+    unit_of_measure_name = serializers.SerializerMethodField()  # Ensure this matches the correct field
 
+    class Meta:
+        model = Product
+        exclude = ['opex_price', 'retailer_price', 'seller_price', 'regular_price']
+
+    def get_category_name(self, obj):
+        return obj.category.name if obj.category else None
+
+    def get_supplier_name(self, obj):
+        return obj.supplier.name if obj.supplier else None
+
+    def get_unit_of_measure_name(self, obj):
+        return obj.units_of_measure.name if obj.units_of_measure else None  # Correct field name
+
+    
 # class QuotationItemSerializer(serializers.ModelSerializer):
 #     class Meta:
 #         model = QuotationItem
