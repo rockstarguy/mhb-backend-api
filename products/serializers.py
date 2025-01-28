@@ -51,6 +51,14 @@ class QuotationItemSerializer(serializers.ModelSerializer):
         fields = ['id', 'quotation_request', 'product', 'product_id', 'quantity', 'unit_price', 'subtotal']
         read_only_fields = ['subtotal']  # Prevent users from setting subtotal manually
 
+    # Customizing the validation for subtotal calculation
+    def validate(self, data):
+        if data['quantity'] <= 0:
+            raise serializers.ValidationError("Quantity must be greater than zero.")
+        if data['unit_price'] is not None and data['unit_price'] < 0:
+            raise serializers.ValidationError("Unit price must be positive.")
+        return data
+
 
 class QuotationRequestSerializer(serializers.ModelSerializer):
     customer = CustomerSerializer(read_only=True)  # Include customer details
@@ -64,7 +72,7 @@ class QuotationRequestSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = QuotationRequest
-        fields = ['id', 'customer', 'customer_id', 'quotation_number', 'payment_terms', 'remarks', 'items', 'status', 'valid_until', 'total_amount', 'created_at', 'updated_at']
+        fields = ['id', 'customer', 'customer_id', 'quotation_number', 'customer_reference', 'payment_terms', 'remarks', 'items', 'status', 'valid_until', 'total_amount', 'created_at', 'updated_at']
 
 
 class PaymentSerializer(serializers.ModelSerializer):
@@ -102,7 +110,7 @@ class ProductCustomerListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        exclude = ['opex_price', 'retailer_price', 'seller_price', 'regular_price']
+        exclude = ['opex_price', 'retailer_price', 'regular_price']
 
     def get_category_name(self, obj):
         return obj.category.name if obj.category else None

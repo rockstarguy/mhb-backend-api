@@ -148,11 +148,30 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
     serializer_class = QuotationRequestSerializer
     permission_classes = [IsAuthenticated]
 
+    # def list(self, request, *args, **kwargs):
+    #     """
+    #     Override the list method to customize response.
+    #     """
+    #     queryset = self.filter_queryset(self.get_queryset())
+
+    #     # Use pagination if available
+    #     page = self.paginate_queryset(queryset)
+    #     if page is not None:
+    #         serializer = self.get_serializer(page, many=True)
+    #         return self.get_paginated_response(serializer.data)
+
+    #     serializer = self.get_serializer(queryset, many=True)
+    #     return Response(serializer.data)
+
     def list(self, request, *args, **kwargs):
         """
-        Override the list method to customize response.
+        Override the list method to support filtering by customer_id.
         """
-        queryset = self.filter_queryset(self.get_queryset())
+        queryset = self.get_queryset()
+        customer_id = request.query_params.get('customer_id', None)
+
+        if customer_id:
+            queryset = queryset.filter(customer_id=customer_id)
 
         # Use pagination if available
         page = self.paginate_queryset(queryset)
@@ -162,6 +181,7 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
 
     def create(self, request, *args, **kwargs):
         """
@@ -246,6 +266,12 @@ class ProductCustomerListViewSet(viewsets.ModelViewSet):
     pagination_class = ProductPagination
     filter_backends = [filters.SearchFilter]
     search_fields = ['product_code']
+    permission_classes = [IsAuthenticated]
+
+
+class QuotationItemViewSet(viewsets.ModelViewSet):
+    serializer_class = QuotationItemSerializer
+    queryset = QuotationItem.objects.all()
     permission_classes = [IsAuthenticated]
 
 

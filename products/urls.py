@@ -10,6 +10,7 @@ from .views import (
     PaymentViewSet,
     NotesViewSet,
     ProductCustomerListViewSet,
+    QuotationItemViewSet,
 )
 
 # Create a router and register viewsets
@@ -19,14 +20,16 @@ router = DefaultRouter()
 router.register(r'products/list', ProductViewSet, basename='product')
 router.register(r'categories', CategoryViewSet, basename='category')
 router.register(r'suppliers', SupplierViewSet, basename='supplier')
-router.register(r'units-of-measure', UnitOfMeasureViewSet, basename='unitofmeasure')
-router.register(r'low-stock-products', LowStockProductViewSet, basename='lowstockproduct')
-router.register(r'quotation-requests', QuotationRequestViewSet, basename='quotationrequest')
+router.register(r'units-of-measure', UnitOfMeasureViewSet, basename='unit-of-measure')
+router.register(r'low-stock-products', LowStockProductViewSet, basename='low-stock-product')
+router.register(r'quotation-requests', QuotationRequestViewSet, basename='quotation-request')
 router.register(r'payments', PaymentViewSet, basename='payment')
 router.register(r'payment-notes', NotesViewSet, basename='notes')
 
 #################### Customer Url #############################
 router.register(r'customer/products', ProductCustomerListViewSet, basename='product-customer-list')
+router.register(r'customer/quotation-item', QuotationItemViewSet, basename='quotation-item')
+
 # path('customer/item/products/', ProductCustomerListView.as_view(), name='product-customer-list'),
 
 
