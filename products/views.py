@@ -4,6 +4,8 @@ from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.exceptions import NotFound
+from django.shortcuts import get_object_or_404
 
 from .models import *
 from .serializers import *
@@ -163,15 +165,34 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
     #     serializer = self.get_serializer(queryset, many=True)
     #     return Response(serializer.data)
 
+    # def list(self, request, *args, **kwargs):
+    #     """
+    #     Override the list method to support filtering by customer_id.
+    #     """
+    #     queryset = self.get_queryset()
+    #     customer_id = request.query_params.get('customer_id', None)
+
+    #     if customer_id:
+    #         queryset = queryset.filter(customer_id=customer_id)
+
+    #     # Use pagination if available
+    #     page = self.paginate_queryset(queryset)
+    #     if page is not None:
+    #         serializer = self.get_serializer(page, many=True)
+    #         return self.get_paginated_response(serializer.data)
+
+    #     serializer = self.get_serializer(queryset, many=True)
+    #     return Response(serializer.data)
+
     def list(self, request, *args, **kwargs):
         """
-        Override the list method to support filtering by customer_id.
+        Override the list method to support filtering by customer_id and pending status.
         """
         queryset = self.get_queryset()
         customer_id = request.query_params.get('customer_id', None)
 
         if customer_id:
-            queryset = queryset.filter(customer_id=customer_id)
+            queryset = queryset.filter(customer_id=customer_id, status="Pending")  # Filter pending requests for specific customer
 
         # Use pagination if available
         page = self.paginate_queryset(queryset)
@@ -273,6 +294,47 @@ class QuotationItemViewSet(viewsets.ModelViewSet):
     serializer_class = QuotationItemSerializer
     queryset = QuotationItem.objects.all()
     permission_classes = [IsAuthenticated]
+
+
+
+class QuotationRequestStatusUpdateViewSet(viewsets.ViewSet):
+    """
+    A ViewSet to update the status of an existing QuotationRequest to 'Submitted'.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def update_status(self, request, pk=None):
+        """
+        Update the status of a specific QuotationRequest to 'Submitted'.
+        """
+        quotation_request = get_object_or_404(QuotationRequest, pk=pk)
+
+        # Validate and update status
+        serializer = QuotationRequestStatusUpdateSerializer(quotation_request, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({"message": "Quotation request status updated to Submitted."}, status=status.HTTP_200_OK)
+        
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+class QuotationItemByRequestAPIView(APIView):
+    """
+    API View to get all Quotation Items for a specific Quotation Request ID.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, quotation_request_id):
+        """
+        Retrieve all quotation items that belong to the given quotation request ID.
+        """
+        quotation_items = QuotationItem.objects.filter(quotation_request_id=quotation_request_id)
+        
+        if not quotation_items.exists():
+            return Response({"message": "No items found for this quotation request."}, status=404)
+        
+        serializer = QuotationItemSerializer(quotation_items, many=True)
+        return Response(serializer.data)
 
 
 # class OrderNotesHistoryRetrieveSet(viewsets.ModelViewSet):

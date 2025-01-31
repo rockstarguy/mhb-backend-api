@@ -121,7 +121,30 @@ class ProductCustomerListSerializer(serializers.ModelSerializer):
     def get_unit_of_measure_name(self, obj):
         return obj.units_of_measure.name if obj.units_of_measure else None  # Correct field name
 
-    
+
+class QuotationRequestStatusUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuotationRequest
+        fields = ['status']
+
+    def validate_status(self, value):
+        if value != 'Submitted':
+            raise serializers.ValidationError("The status must be set to 'Submitted'.")
+        return value
+
+    def update(self, instance, validated_data):
+        instance.status = 'Submitted'  # Force status to "Submitted"
+        instance.save(update_fields=['status'])
+        return instance
+
+
+
+class QuotationItemByRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuotationItem
+        fields = '__all__'  # Include all fields from the model
+
+
 # class QuotationItemSerializer(serializers.ModelSerializer):
 #     class Meta:
 #         model = QuotationItem

@@ -11,6 +11,8 @@ from .views import (
     NotesViewSet,
     ProductCustomerListViewSet,
     QuotationItemViewSet,
+    QuotationRequestStatusUpdateViewSet,
+    QuotationItemByRequestAPIView
 )
 
 # Create a router and register viewsets
@@ -30,9 +32,10 @@ router.register(r'payment-notes', NotesViewSet, basename='notes')
 router.register(r'customer/products', ProductCustomerListViewSet, basename='product-customer-list')
 router.register(r'customer/quotation-item', QuotationItemViewSet, basename='quotation-item')
 
-# path('customer/item/products/', ProductCustomerListView.as_view(), name='product-customer-list'),
-
 
 urlpatterns = [
     path('api/', include(router.urls)),  # Include all router-generated routes under the 'api/' path
+    path('api/quotation-requests/<int:pk>/update-status/', QuotationRequestStatusUpdateViewSet.as_view({'patch': 'update_status'}), name='quotation-request-update-status'),
+    path('api/quotation-requests/<int:quotation_request_id>/items/', QuotationItemByRequestAPIView.as_view(), name='quotation-request-items'),
+
 ]
