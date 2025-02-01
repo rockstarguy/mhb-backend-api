@@ -6,6 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.exceptions import NotFound
 from django.shortcuts import get_object_or_404
+from django.db.models import Q
 
 from .models import *
 from .serializers import *
@@ -150,49 +151,31 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
     serializer_class = QuotationRequestSerializer
     permission_classes = [IsAuthenticated]
 
-    # def list(self, request, *args, **kwargs):
-    #     """
-    #     Override the list method to customize response.
-    #     """
-    #     queryset = self.filter_queryset(self.get_queryset())
-
-    #     # Use pagination if available
-    #     page = self.paginate_queryset(queryset)
-    #     if page is not None:
-    #         serializer = self.get_serializer(page, many=True)
-    #         return self.get_paginated_response(serializer.data)
-
-    #     serializer = self.get_serializer(queryset, many=True)
-    #     return Response(serializer.data)
-
-    # def list(self, request, *args, **kwargs):
-    #     """
-    #     Override the list method to support filtering by customer_id.
-    #     """
-    #     queryset = self.get_queryset()
-    #     customer_id = request.query_params.get('customer_id', None)
-
-    #     if customer_id:
-    #         queryset = queryset.filter(customer_id=customer_id)
-
-    #     # Use pagination if available
-    #     page = self.paginate_queryset(queryset)
-    #     if page is not None:
-    #         serializer = self.get_serializer(page, many=True)
-    #         return self.get_paginated_response(serializer.data)
-
-    #     serializer = self.get_serializer(queryset, many=True)
-    #     return Response(serializer.data)
-
     def list(self, request, *args, **kwargs):
         """
-        Override the list method to support filtering by customer_id and pending status.
+        Override the list method to support searching by customer name, customer reference,
+        quotation number, status, and valid until date.
         """
         queryset = self.get_queryset()
         customer_id = request.query_params.get('customer_id', None)
 
+        # Get search parameters from query params
+        quotation_number = request.query_params.get('quotation_number')
+        # customer_reference = request.query_params.get('customer_reference')
+        # valid_until = request.query_params.get('valid_until')
+
         if customer_id:
-            queryset = queryset.filter(customer_id=customer_id, status="Pending")  # Filter pending requests for specific customer
+            queryset = queryset.filter(customer_id=customer_id, status="Pending") 
+
+        # Apply filters dynamically
+        # if customer_reference:
+        #     queryset = queryset.filter(customer_id=customer_id, status="Pending", customer__reference__icontains=customer_reference)
+
+        if quotation_number:
+            queryset = queryset.filter(customer_id=customer_id, status="Pending", quotation_number__icontains=quotation_number)
+
+        # if valid_until:
+        #     queryset = queryset.filter(customer_id=customer_id, status="Pending", valid_until=valid_until)
 
         # Use pagination if available
         page = self.paginate_queryset(queryset)
@@ -202,6 +185,7 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+    
 
 
     def create(self, request, *args, **kwargs):
