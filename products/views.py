@@ -320,7 +320,7 @@ class QuotationRequestStatusUpdateViewSet(viewsets.ViewSet):
 
 class QuotationItemByRequestAPIView(APIView):
     """
-    API View to get all Quotation Items for a specific Quotation Request ID.
+    API View to manage Quotation Items for a specific Quotation Request ID.
     """
     permission_classes = [IsAuthenticated]
 
@@ -331,10 +331,33 @@ class QuotationItemByRequestAPIView(APIView):
         quotation_items = QuotationItem.objects.filter(quotation_request_id=quotation_request_id)
         
         if not quotation_items.exists():
-            return Response({"message": "No items found for this quotation request."}, status=404)
+            return Response({"message": "No items found for this quotation request."}, status=status.HTTP_404_NOT_FOUND)
         
         serializer = QuotationItemSerializer(quotation_items, many=True)
         return Response(serializer.data)
+
+
+    def delete(self, request, quotation_request_id, quotation_item_id):
+        """
+        Delete a specific Quotation Item and update the total amount in QuotationRequest.
+        """
+        try:
+            quotation_item = QuotationItem.objects.get(id=quotation_item_id, quotation_request_id=quotation_request_id)
+        except QuotationItem.DoesNotExist:
+            return Response({"message": "Quotation Item not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        # Get associated quotation request
+        quotation_request = quotation_item.quotation_request
+        
+        # Delete the item
+        quotation_item.delete()
+
+        # Update the total amount in QuotationRequest
+        new_total = quotation_request.items.aggregate(total=Sum('subtotal'))['total'] or 0.00
+        quotation_request.total_amount = new_total
+        quotation_request.save(update_fields=['total_amount'])
+
+        return Response({"message": "Quotation Item deleted successfully.", "new_total_amount": new_total}, status=status.HTTP_204_NO_CONTENT)
 
 
 # class OrderNotesHistoryRetrieveSet(viewsets.ModelViewSet):

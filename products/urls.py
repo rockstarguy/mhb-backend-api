@@ -36,6 +36,11 @@ router.register(r'customer/quotation-item', QuotationItemViewSet, basename='quot
 urlpatterns = [
     path('api/', include(router.urls)),  # Include all router-generated routes under the 'api/' path
     path('api/quotation-requests/<int:pk>/update-status/', QuotationRequestStatusUpdateViewSet.as_view({'patch': 'update_status'}), name='quotation-request-update-status'),
-    path('api/quotation-requests/<int:quotation_request_id>/items/', QuotationItemByRequestAPIView.as_view(), name='quotation-request-items'),
+
+    path('api/quotation-requests/<int:quotation_request_id>/items/', 
+         QuotationItemByRequestAPIView.as_view(), name='quotation-request-items'),
+    
+    path('api/quotation-requests/<int:quotation_request_id>/items/<int:quotation_item_id>/', 
+         QuotationItemByRequestAPIView.as_view(), name='quotation-item-delete'),
 
 ]
