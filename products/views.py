@@ -147,7 +147,7 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
     """
     A view to handle QuotationRequest creation along with multiple QuotationItems.
     """
-    queryset = QuotationRequest.objects.all().prefetch_related('items__product', 'customer')
+    queryset = QuotationRequest.objects.all().prefetch_related('items__product', 'customer').order_by('-created_at')
     serializer_class = QuotationRequestSerializer
     permission_classes = [IsAuthenticated]
 
@@ -161,21 +161,22 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
 
         # Get search parameters from query params
         quotation_number = request.query_params.get('quotation_number')
+        status = request.query_params.get('status')
         # customer_reference = request.query_params.get('customer_reference')
         # valid_until = request.query_params.get('valid_until')
 
         if customer_id:
-            queryset = queryset.filter(customer_id=customer_id, status="Pending") 
+            queryset = queryset.filter(customer_id=customer_id, status=status) 
 
         # Apply filters dynamically
         # if customer_reference:
-        #     queryset = queryset.filter(customer_id=customer_id, status="Pending", customer__reference__icontains=customer_reference)
+        #     queryset = queryset.filter(customer_id=customer_id, status=status, customer__reference__icontains=customer_reference)
 
         if quotation_number:
-            queryset = queryset.filter(customer_id=customer_id, status="Pending", quotation_number__icontains=quotation_number)
+            queryset = queryset.filter(customer_id=customer_id, status=status, quotation_number__icontains=quotation_number)
 
         # if valid_until:
-        #     queryset = queryset.filter(customer_id=customer_id, status="Pending", valid_until=valid_until)
+        #     queryset = queryset.filter(customer_id=customer_id, status=status, valid_until=valid_until)
 
         # Use pagination if available
         page = self.paginate_queryset(queryset)
