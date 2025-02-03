@@ -91,6 +91,11 @@ class PaymentSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
     
 
+class ProofOfPaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProofOfPayment
+        fields = '__all__'
+        
 class NotesSerializer(serializers.ModelSerializer):
     user_name = serializers.ReadOnlyField(source='user.username')  # Display the user’s name
 

@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
 from rest_framework.permissions import IsAuthenticated
 
-
+from customers.models import Customer
 
 class LoginViewSet(generics.GenericAPIView):
     serializer_class = LoginSerializer
@@ -19,13 +19,16 @@ class LoginViewSet(generics.GenericAPIView):
         
         user = serializer.validated_data
 
+        customer_id = Customer.objects.get(user_id=user.id)
+
         # Retrieve user groups
         user_groups = list(user.groups.values_list('name', flat=True))
 
         return Response({
             "user": UserSerializer(user, context=self.get_serializer_context()).data,
             "groups": user_groups,  # Include user groups
-            "message": "Login efetuado"
+            "customer_id": customer_id.id,
+            "message": "Login successful"
         }, status=status.HTTP_200_OK)
 
 

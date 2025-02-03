@@ -9,6 +9,7 @@ admin.site.register(UnitOfMeasure)
 admin.site.register(QuotationRequest)
 admin.site.register(QuotationItem)
 admin.site.register(Payment)
+admin.site.register(ProofOfPayment)
 admin.site.register(Notes)
 
 # @admin.register(Category)

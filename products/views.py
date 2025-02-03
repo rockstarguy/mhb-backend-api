@@ -8,6 +8,7 @@ from rest_framework.exceptions import NotFound
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
 from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.decorators import action
 
 from .models import *
 from .serializers import *
@@ -169,15 +170,17 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
         if customer_id:
             queryset = queryset.filter(customer_id=customer_id, status=status) 
 
-        # Apply filters dynamically
-        # if customer_reference:
-        #     queryset = queryset.filter(customer_id=customer_id, status=status, customer__reference__icontains=customer_reference)
+            # Apply filters dynamically
+            # if customer_reference:
+            #     queryset = queryset.filter(customer_id=customer_id, status=status, customer__reference__icontains=customer_reference)
 
-        if quotation_number:
-            queryset = queryset.filter(customer_id=customer_id, status=status, quotation_number__icontains=quotation_number)
+            if quotation_number:
+                queryset = queryset.filter(customer_id=customer_id, status=status, quotation_number__icontains=quotation_number)
+        else:
+            queryset = queryset.filter(status=status) 
 
-        # if valid_until:
-        #     queryset = queryset.filter(customer_id=customer_id, status=status, valid_until=valid_until)
+            # if valid_until:
+            #     queryset = queryset.filter(customer_id=customer_id, status=status, valid_until=valid_until)
 
         # Use pagination if available
         page = self.paginate_queryset(queryset)
@@ -189,6 +192,20 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
     
 
+    @action(detail=True, methods=['patch'], url_path='approve')
+    def approve_quotation(self, request, pk=None):
+        """
+        Custom action to approve a quotation request.
+        """
+        quotation_request = self.get_object()
+        
+        if quotation_request.status == 'approved':
+            return Response({"detail": "Quotation request is already approved."}, status=status.HTTP_400_BAD_REQUEST)
+
+        quotation_request.status = 'approved'
+        quotation_request.save()
+
+        return Response({"detail": "Quotation request approved successfully."}, status=status.HTTP_200_OK)
 
     def create(self, request, *args, **kwargs):
         """
@@ -233,7 +250,21 @@ class PaymentViewSet(viewsets.ModelViewSet):
         """Associate payment with the logged-in user (if needed)"""
         serializer.save()
 
-    
+
+class ProofOfPaymentViewSet(viewsets.ModelViewSet):
+    queryset = ProofOfPayment.objects.all()
+    serializer_class = ProofOfPaymentSerializer
+    permission_classes = [IsAuthenticated]
+    parser_classes = (MultiPartParser, FormParser)  # Handle file uploads
+
+    def create(self, request, *args, **kwargs):
+        """Handles proof of payment image upload"""
+        serializer = self.get_serializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
 class NotesViewSet(viewsets.ModelViewSet):
     """
