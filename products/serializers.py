@@ -76,19 +76,20 @@ class QuotationRequestSerializer(serializers.ModelSerializer):
 
 
 class PaymentSerializer(serializers.ModelSerializer):
-    quotation_request = QuotationRequestSerializer(read_only=True)  # Get linked quotation request details
-
-    # class Meta:
-    #     model = Payment
-    #     fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'transaction_reference', 'payment_status', 'payment_date']
-    #     read_only_fields = ['transaction_reference']  # Prevent users from setting it manually
-
+    # quotation_request = QuotationRequestSerializer(read_only=True)  # Get linked quotation request details
+    quotation_request = serializers.PrimaryKeyRelatedField(queryset=QuotationRequest.objects.all())
 
     class Meta:
         model = Payment
         fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'payment_status', 'transaction_reference', 'payment_date']
         read_only_fields = ['transaction_reference'] 
 
+    def create(self, validated_data):
+        """Auto-generate transaction reference upon creation."""
+        if 'transaction_reference' not in validated_data:
+            validated_data['transaction_reference'] = f"PAY-{uuid.uuid4().hex[:12].upper()}"
+        return super().create(validated_data)
+    
 
 class NotesSerializer(serializers.ModelSerializer):
     user_name = serializers.ReadOnlyField(source='user.username')  # Display the user’s name

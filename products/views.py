@@ -7,6 +7,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.exceptions import NotFound
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
+from rest_framework.parsers import MultiPartParser, FormParser
 
 from .models import *
 from .serializers import *
@@ -222,11 +223,17 @@ class PaymentViewSet(viewsets.ModelViewSet):
     """
     View to handle payments.
     """
-    queryset = Payment.objects.all().select_related('quotation_request__customer')  # Optimize query
+    # queryset = Payment.objects.all().select_related('quotation_request__customer')  # Optimize query
+    queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
-    permission_classes = [IsAuthenticated]
+    parser_classes = (MultiPartParser, FormParser)  # Enable file uploads
+    permission_classes = [IsAuthenticated]  # Restrict access to authenticated users
 
+    def perform_create(self, serializer):
+        """Associate payment with the logged-in user (if needed)"""
+        serializer.save()
 
+    
 
 class NotesViewSet(viewsets.ModelViewSet):
     """

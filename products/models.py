@@ -197,12 +197,16 @@ class QuotationItem(models.Model):
 class Payment(models.Model):
     class PaymentStatus(models.TextChoices):
         PENDING = 'Pending', _('Pending')
+        REVIEWING = 'Reviewing', _('Reviewing')
         COMPLETED = 'Completed', _('Completed')
         FAILED = 'Failed', _('Failed')
         REFUNDED = 'Refunded', _('Refunded')
 
     class PaymentMethod(models.TextChoices):
         CASH = 'Cash', _('Cash')
+        GCASH = 'GCash', _('GCash')
+        MAYA = 'Maya', _('Maya')
+        ONLINE_BANKING = 'Online Banking', _('Online Banking')
         CREDIT_CARD = 'Credit Card', _('Credit Card')
         BANK_TRANSFER = 'Bank Transfer', _('Bank Transfer')
         PAYPAL = 'PayPal', _('PayPal')
@@ -237,6 +241,20 @@ class Payment(models.Model):
 
     def __str__(self):
         return f"Payment {self.transaction_reference} - {self.quotation_request.id} - {self.amount_paid}"
+
+
+def proof_of_payment_upload_path(instance, filename):
+    """Generate the directory path where the proof of payment image will be stored."""
+    return os.path.join(f'proof_of_payment/payment_{instance.payment.id}', filename)
+
+
+class ProofOfPayment(models.Model):
+    payment = models.ForeignKey('Payment', on_delete=models.CASCADE, related_name='proofs')
+    image = models.ImageField(upload_to=proof_of_payment_upload_path, null=True, blank=True)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'Proof of Payment for Payment ID: {self.payment.id}'
 
 
 class Notes(models.Model):
