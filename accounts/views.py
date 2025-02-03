@@ -1,3 +1,4 @@
+from django.core.exceptions import ObjectDoesNotExist
 from django.contrib.auth.models import User
 from accounts.serializers import UserSerializer, LoginSerializer, UserInfoSerializer
 from rest_framework import generics, status
@@ -13,23 +14,33 @@ class LoginViewSet(generics.GenericAPIView):
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
-        
+
         if not serializer.is_valid():
             return Response({"message": "Dados incorretos"}, status=status.HTTP_400_BAD_REQUEST)
-        
-        user = serializer.validated_data
 
-        customer_id = Customer.objects.get(user_id=user.id)
+        user = serializer.validated_data
 
         # Retrieve user groups
         user_groups = list(user.groups.values_list('name', flat=True))
 
-        return Response({
+        # Try to get customer_id, exclude if not found
+        try:
+            customer = Customer.objects.get(user_id=user.id)
+            customer_id = customer.id
+        except ObjectDoesNotExist:
+            customer_id = None
+
+        response_data = {
             "user": UserSerializer(user, context=self.get_serializer_context()).data,
             "groups": user_groups,  # Include user groups
-            "customer_id": customer_id.id,
             "message": "Login successful"
-        }, status=status.HTTP_200_OK)
+        }
+
+        # Only include customer_id if it exists
+        if customer_id:
+            response_data["customer_id"] = customer_id
+
+        return Response(response_data, status=status.HTTP_200_OK)
 
 
 class UserInfoViewSet(generics.GenericAPIView):

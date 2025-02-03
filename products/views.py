@@ -190,22 +190,40 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
-    
+
 
     @action(detail=True, methods=['patch'], url_path='approve')
     def approve_quotation(self, request, pk=None):
         """
-        Custom action to approve a quotation request.
+        Custom action to approve a quotation request and create a payment.
         """
         quotation_request = self.get_object()
-        
-        if quotation_request.status == 'approved':
+    
+        # Check if already approved
+        if quotation_request.status == 'Approved':
             return Response({"detail": "Quotation request is already approved."}, status=status.HTTP_400_BAD_REQUEST)
 
-        quotation_request.status = 'approved'
+        # Calculate total amount from Quotation Items
+        total_amount = quotation_request.total_amount
+        
+        # Create payment record
+        payment = Payment.objects.create(
+            quotation_request=quotation_request,
+            amount_paid=total_amount
+        )
+
+        # Update status and amount_paid in QuotationRequest
+        quotation_request.status = 'Approved'
+        quotation_request.amount_paid = total_amount  # Save the amount paid
         quotation_request.save()
 
-        return Response({"detail": "Quotation request approved successfully."}, status=status.HTTP_200_OK)
+        return Response({
+            "detail": "Quotation request approved successfully.",
+            "quotation_id": quotation_request.id,
+            "amount_paid": total_amount,
+            "payment_id": payment.id
+        }, status=status.HTTP_200_OK)
+
 
     def create(self, request, *args, **kwargs):
         """
