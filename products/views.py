@@ -258,11 +258,22 @@ class PaymentViewSet(viewsets.ModelViewSet):
     """
     View to handle payments.
     """
-    # queryset = Payment.objects.all().select_related('quotation_request__customer')  # Optimize query
-    queryset = Payment.objects.all()
+    queryset = Payment.objects.all().select_related('quotation_request__customer')  # Optimize query
     serializer_class = PaymentSerializer
     parser_classes = (MultiPartParser, FormParser)  # Enable file uploads
     permission_classes = [IsAuthenticated]  # Restrict access to authenticated users
+
+    def get_queryset(self):
+        """
+        Optionally filter payments by `quotation_request` ID.
+        """
+        queryset = self.queryset
+        quotation_request_id = self.request.query_params.get('quotation_request_id')
+
+        if quotation_request_id:
+            queryset = queryset.filter(quotation_request_id=quotation_request_id)
+
+        return queryset
 
     def perform_create(self, serializer):
         """Associate payment with the logged-in user (if needed)"""
