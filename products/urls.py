@@ -27,7 +27,7 @@ router.register(r'units-of-measure', UnitOfMeasureViewSet, basename='unit-of-mea
 router.register(r'low-stock-products', LowStockProductViewSet, basename='low-stock-product')
 router.register(r'quotation-requests', QuotationRequestViewSet, basename='quotation-request')
 router.register(r'payments', PaymentViewSet, basename='payment')
-router.register(r'proof-of-payment', ProofOfPaymentViewSet)
+router.register(r'proof-of-payment', ProofOfPaymentViewSet, basename='proof-of-payment')
 router.register(r'payment-notes', NotesViewSet, basename='notes')
 
 #################### Customer Url #############################

@@ -281,10 +281,22 @@ class PaymentViewSet(viewsets.ModelViewSet):
 
 
 class ProofOfPaymentViewSet(viewsets.ModelViewSet):
-    queryset = ProofOfPayment.objects.all()
     serializer_class = ProofOfPaymentSerializer
     permission_classes = [IsAuthenticated]
     parser_classes = (MultiPartParser, FormParser)  # Handle file uploads
+
+    def get_queryset(self):
+        queryset = ProofOfPayment.objects.all().select_related()
+        payment_id = self.request.query_params.get('payment_id', None)
+        if payment_id:
+            queryset = queryset.filter(payment_id=payment_id)
+        return queryset
+
+    def list(self, request, *args, **kwargs):
+        """Handles GET requests with filtering by payment_id"""
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
     def create(self, request, *args, **kwargs):
         """Handles proof of payment image upload"""
