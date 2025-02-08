@@ -131,7 +131,7 @@ class QuotationRequest(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     status = models.CharField(
         max_length=20,
-        choices=[('Pending', 'Pending'), ('Submitted', 'Submitted'), ('Approved', 'Approved'), ('Rejected', 'Rejected')],
+        choices=[('Pending', 'Pending'), ('Submitted', 'Submitted'), ('Approved', 'Approved'), ('Completed', 'Completed'), ('Rejected', 'Rejected')],
         default='Pending'
     )
     payment_terms = models.CharField(
