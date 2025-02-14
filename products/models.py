@@ -59,12 +59,15 @@ class Product(models.Model):
         null=True, blank=True,
         help_text="Operational expense related to the product"
     )
-    seller_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,)
-    retailer_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,)
-    regular_price = models.DecimalField(max_digits=10, decimal_places=2)
+    supplier_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,)
+    wholesale_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,)
+    wholesale_exc_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,)
+    srp_price = models.DecimalField(max_digits=10, decimal_places=2)
     stock_quantity = models.PositiveIntegerField()
     reorder_level = models.PositiveIntegerField(help_text="Quantity at which the product needs to be reordered.")
-
+    product_expiration = models.CharField(max_length=50, null=True, blank=True)
+    batch_lot_number = models.CharField(max_length=50, null=True, blank=True)
+    
     # Mandatory for product creation
     item_tax_type = models.CharField(max_length=50, choices=ITEM_TAX_TYPES, default='Regular')
     item_type = models.CharField(max_length=50, choices=ITEM_TYPES, default='Purchased')

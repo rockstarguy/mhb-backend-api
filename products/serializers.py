@@ -116,7 +116,7 @@ class ProductCustomerListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        exclude = ['opex_price', 'retailer_price', 'regular_price']
+        exclude = ['opex_price', 'supplier_price', 'srp_price']
 
     def get_category_name(self, obj):
         return obj.category.name if obj.category else None
