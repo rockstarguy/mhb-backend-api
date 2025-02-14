@@ -1,3 +1,9 @@
+import csv
+import io
+import pandas as pd
+import html
+from openpyxl import load_workbook  # For reading Excel files
+from io import BytesIO
 from rest_framework import serializers
 from .models import *
 
@@ -103,6 +109,100 @@ class NotesSerializer(serializers.ModelSerializer):
         model = Notes
         fields = ['id', 'payment', 'user', 'user_name', 'message', 'created_at']
         read_only_fields = ['id', 'created_at']
+
+
+class BulkProductUploadSerializer(serializers.Serializer):
+    file = serializers.FileField()
+
+    def validate_file(self, value):
+        """Ensure the uploaded file is a valid Excel file."""
+        if not value.name.endswith('.xlsx'):
+            raise serializers.ValidationError("Only Excel (.xlsx) files are allowed.")
+        return value
+
+    def create(self, validated_data):
+        file = validated_data['file']
+
+        # Load the Excel file into Pandas
+        in_memory_file = BytesIO(file.read())  # Convert Django file to BytesIO
+        df = pd.read_excel(in_memory_file, dtype=str)  # Read as strings to avoid NaN issues
+
+        errors = []  # Store errors to return if something goes wrong
+
+        for index, row in df.iterrows():
+            try:
+                product_code = str(row.get('product_code', '')).strip()
+                product_name = html.unescape(str(row.get('product_name', ''))).strip()
+                description = html.unescape(str(row.get('description', ''))).strip()
+                category_name = str(row.get('category', '')).strip()
+                supplier_name = str(row.get('supplier', '')).strip()
+                unit_abbreviation = str(row.get('units_of_measure', '')).strip()
+                item_tax_type = str(row.get('item_tax_type', 'Regular')).strip()
+                item_type = str(row.get('item_type', 'Purchased')).strip()
+                item_status = str(row.get('item_status', 'Active')).strip()
+
+                # Convert numeric fields safely
+                supplier_price = float(row.get('supplier_price', 0) or 0)
+                wholesale_price = float(row.get('wholesale_price', 0) or 0)
+                wholesale_exc_price = float(row.get('wholesale_exc_price', 0) or 0)
+                srp_price = float(row.get('srp_price', 0) or 0)
+                stock_quantity = int(row.get('stock_quantity', 0) or 0)
+                reorder_level = int(row.get('reorder_level', 0) or 0)
+
+                product_expiration = row.get('product_expiration', None)
+                batch_lot_number = row.get('batch_lot_number', None)
+
+                # Ensure Category exists
+                try:
+                    category = Category.objects.get(name=category_name)
+                except Category.DoesNotExist:
+                    errors.append(f"Row {index + 1}: Category '{category_name}' not found.")
+                    continue  # Skip this row
+
+                # Ensure Supplier exists
+                try:
+                    supplier = Supplier.objects.get(name=supplier_name)
+                except Supplier.DoesNotExist:
+                    errors.append(f"Row {index + 1}: Supplier '{supplier_name}' not found.")
+                    continue
+
+                # Ensure Unit of Measure exists (using abbreviation)
+                try:
+                    unit_of_measure = UnitOfMeasure.objects.get(abbreviation=unit_abbreviation)
+                except UnitOfMeasure.DoesNotExist:
+                    errors.append(f"Row {index + 1}: Unit of Measure abbreviation '{unit_abbreviation}' not found.")
+                    continue
+
+                # Update or create product
+                product, created = Product.objects.update_or_create(
+                    product_code=product_code,
+                    defaults={
+                        "name": product_name,
+                        "description": description,
+                        "category": category,
+                        "supplier": supplier,
+                        "supplier_price": supplier_price,
+                        "wholesale_price": wholesale_price,
+                        "wholesale_exc_price": wholesale_exc_price,
+                        "srp_price": srp_price,
+                        "stock_quantity": stock_quantity,
+                        "reorder_level": reorder_level,
+                        "product_expiration": product_expiration,
+                        "batch_lot_number": batch_lot_number,
+                        "item_tax_type": item_tax_type,
+                        "item_type": item_type,
+                        "units_of_measure": unit_of_measure,
+                        "item_status": item_status,
+                    }
+                )
+
+            except Exception as e:
+                errors.append(f"Row {index + 1}: {str(e)}")
+
+        if errors:
+            return {"errors": errors}
+        return {"message": "File uploaded successfully!"}
+    
 
 
 #########################################

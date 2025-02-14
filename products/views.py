@@ -21,7 +21,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     """
     A viewset for viewing, creating, and editing product instances.
     """
-    queryset = Product.objects.all()
+    queryset = Product.objects.all().order_by('-created_at')
     serializer_class = ProductSerializer
     pagination_class = ProductPagination
     permission_classes = [IsAuthenticated]
@@ -336,6 +336,20 @@ class NotesViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
 
 
+
+class BulkProductUploadView(APIView):
+    parser_classes = [MultiPartParser, FormParser]  # Handles file uploads
+
+    def post(self, request, *args, **kwargs):
+        serializer = BulkProductUploadSerializer(data=request.data)
+
+        if serializer.is_valid():
+            result = serializer.save()
+            return Response(result, status=status.HTTP_201_CREATED)
+        
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
 #########################################
 ###### Customer Views ###################
 #########################################
@@ -422,6 +436,23 @@ class QuotationItemByRequestAPIView(APIView):
         quotation_request.save(update_fields=['total_amount'])
 
         return Response({"message": "Quotation Item deleted successfully.", "new_total_amount": new_total}, status=status.HTTP_204_NO_CONTENT)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # class OrderNotesHistoryRetrieveSet(viewsets.ModelViewSet):

@@ -13,7 +13,8 @@ from .views import (
     ProductCustomerListViewSet,
     QuotationItemViewSet,
     QuotationRequestStatusUpdateViewSet,
-    QuotationItemByRequestAPIView
+    QuotationItemByRequestAPIView,
+    BulkProductUploadView
 )
 
 # Create a router and register viewsets
@@ -37,6 +38,9 @@ router.register(r'customer/quotation-item', QuotationItemViewSet, basename='quot
 
 urlpatterns = [
     path('api/', include(router.urls)),  # Include all router-generated routes under the 'api/' path
+
+    path('api/upload-bulk-products/', BulkProductUploadView.as_view(), name='upload-bulk-products'),
+
     path('api/quotation-requests/<int:pk>/update-status/', QuotationRequestStatusUpdateViewSet.as_view({'patch': 'update_status'}), name='quotation-request-update-status'),
 
     path('api/quotation-requests/<int:quotation_request_id>/items/', 
