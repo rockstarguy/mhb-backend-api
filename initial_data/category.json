@@ -838,5 +838,33 @@
     {
         "Name":"ZINC SULFATE",
         "Description":"ZINC SULFATE"
-    }
+    },
+    {
+        "Name":"DOXYCYCLINE",
+        "Description":"DOXYCYCLINE"
+    },
+    {
+        "Name":"FENOFIBRATE",
+        "Description":"FENOFIBRATE"
+    },
+    {
+        "Name":"IRBESARTAN",
+        "Description":"IRBESARTAN"
+    },
+    {
+        "Name":"ISONIAZID",
+        "Description":"ISONIAZID"
+    },
+    {
+        "Name":"ORAL CONTRACEPTIVE  (COC)",
+        "Description":"ORAL CONTRACEPTIVE  (COC)"
+    },
+    {
+        "Name":"CEFTAZIDIME",
+        "Description":"CEFTAZIDIME"
+    },
+    {
+        "Name":"SODIUM BICARBONATE",
+        "Description":"SODIUM BICARBONATE"
+    }    
 ]
