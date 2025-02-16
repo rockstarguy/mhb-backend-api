@@ -350,6 +350,12 @@ class BulkProductUploadView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
+class PaymentsReviewingView(generics.ListAPIView):
+    serializer_class = PaymentReviewSerializer
+
+    def get_queryset(self):
+        return Payment.objects.all().order_by('-payment_date')
+    
 #########################################
 ###### Customer Views ###################
 #########################################

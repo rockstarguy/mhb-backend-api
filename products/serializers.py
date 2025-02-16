@@ -97,6 +97,14 @@ class PaymentSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
     
 
+class PaymentReviewSerializer(serializers.ModelSerializer):
+    quotation_request = QuotationRequestSerializer()  # Nested serializer to include QuotationRequest details
+
+    class Meta:
+        model = Payment
+        fields = '__all__' 
+
+
 class ProofOfPaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProofOfPayment
