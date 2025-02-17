@@ -356,14 +356,14 @@ class PaymentsReviewingView(generics.ListAPIView):
 
     def get_queryset(self):
         """Retrieve payments filtered by payment_status"""
-        payment_status = self.request.query_params.get('payment_status', None)
         queryset = Payment.objects.all().order_by('-payment_date')
 
-        if payment_status:
-            queryset = queryset.filter(payment_status=payment_status).order_by('-payment_date')
+        payment_status = self.request.query_params.get('payment_status', None)
+        if payment_status is not None:  # Ensure `payment_status` exists before filtering
+            queryset = queryset.filter(payment_status=payment_status)
 
         return queryset
-
+    
 class UpdatePaymentStatusView(generics.UpdateAPIView):
     """Updates the payment status to 'Completed'"""
     permission_classes = [IsAuthenticated]
