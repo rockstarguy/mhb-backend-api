@@ -352,10 +352,29 @@ class BulkProductUploadView(APIView):
 
 class PaymentsReviewingView(generics.ListAPIView):
     serializer_class = PaymentReviewSerializer
+    permission_classes = [IsAuthenticated]  # Change if you want public access
 
     def get_queryset(self):
-        return Payment.objects.all().order_by('-payment_date')
+        """Retrieve payments filtered by payment_status"""
+        payment_status = self.request.query_params.get('payment_status', None)
+        queryset = Payment.objects.all().order_by('-payment_date')
+
+        if payment_status:
+            queryset = queryset.filter(payment_status=payment_status).order_by('-payment_date')
+
+        return queryset
+
+class UpdatePaymentStatusView(generics.UpdateAPIView):
+    """Updates the payment status to 'Completed'"""
+    permission_classes = [IsAuthenticated]
+    serializer_class = PaymentReviewSerializer  # Use the same serializer
     
+    def put(self, request, pk=None):
+        payment = get_object_or_404(Payment, pk=pk)
+        payment.payment_status = Payment.PaymentStatus.COMPLETED
+        payment.save()
+        return Response({"message": "Payment marked as completed."}, status=status.HTTP_200_OK)
+
 #########################################
 ###### Customer Views ###################
 #########################################
