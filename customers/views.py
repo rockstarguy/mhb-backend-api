@@ -9,7 +9,7 @@ from rest_framework.response import Response
 #     serializer_class = CustomerSerializer
 
 class CustomerViewSet(viewsets.ModelViewSet):
-    queryset = Customer.objects.all()
+    queryset = Customer.objects.all().order_by('-created_at')
     serializer_class = CustomerSerializer
     permission_classes = [IsAuthenticated]
 
@@ -19,7 +19,9 @@ class CustomerViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
 
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        # serializer.save(user=self.request.user)
+        # Remove `user=self.request.user` since the serializer auto-creates a user
+        serializer.save()
 
     def perform_update(self, serializer):
         # Ensure the user field is not updated during customer update

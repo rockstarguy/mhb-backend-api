@@ -24,3 +24,29 @@ class CustomerSerializer(serializers.ModelSerializer):
                   'company_website', 'contact_email', 'contact_phone', 'secondary_contact_name', 
                   'secondary_contact_email', 'secondary_contact_phone', 'notes']
         read_only_fields = ['created_at', 'updated_at']
+
+    def create(self, validated_data):
+        # Extract necessary fields for user creation
+        email = validated_data.pop('contact_email')  # Remove email from validated_data
+        first_name = validated_data.get('first_name')
+        last_name = validated_data.get('last_name')
+
+        # Generate a username from email
+        username = email.split('@')[0]
+        
+        # Generate a random password (or set a default one)
+        password = User.objects.make_random_password()
+
+        # Create a User
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name
+        )
+
+        # Now, create the Customer without conflicting 'user' argument
+        customer = Customer.objects.create(user=user, contact_email=email, **validated_data)
+
+        return customer

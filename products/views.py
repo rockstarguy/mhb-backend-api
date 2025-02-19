@@ -30,12 +30,20 @@ class ProductViewSet(viewsets.ModelViewSet):
         """
         Override the list method to customize response.
         """
-        queryset = self.filter_queryset(self.get_queryset())
+        queryset = self.get_queryset()
+
+        # ✅ Get the category filter from the request query parameters
+        category_id = self.request.query_params.get('category', None)
+        if category_id:
+            queryset = queryset.filter(category_id=category_id)
+
+        # ✅ Apply pagination
         page = self.paginate_queryset(queryset)
         if page is not None:
             serializer = self.get_serializer(page, many=True)
             return self.get_paginated_response(serializer.data)
 
+        # ✅ Serialize and return the response
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
