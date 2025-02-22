@@ -16,7 +16,8 @@ from .views import (
     QuotationItemByRequestAPIView,
     BulkProductUploadView,
     PaymentsReviewingView,
-    UpdatePaymentStatusView
+    UpdatePaymentStatusView,
+    PaymentSearchView
 )
 
 # Create a router and register viewsets
@@ -43,6 +44,7 @@ urlpatterns = [
 
     path('api/payments-reviewing/', PaymentsReviewingView.as_view(), name='payments-reviewing'),
     path('api/payments-status/<int:pk>/complete/', UpdatePaymentStatusView.as_view(), name='update-payment-status'),
+    path('api/payments-search/', PaymentSearchView.as_view(), name='payment-search'),
 
     path('api/upload-bulk-products/', BulkProductUploadView.as_view(), name='upload-bulk-products'),
 

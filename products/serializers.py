@@ -105,6 +105,14 @@ class PaymentReviewSerializer(serializers.ModelSerializer):
         fields = '__all__' 
 
 
+class PaymentSearchPaymentDateSerializer(serializers.ModelSerializer):
+    quotation_request = QuotationRequestSerializer()
+    
+    class Meta:
+        model = Payment
+        fields = '__all__'  # Include all fields
+
+
 class ProofOfPaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProofOfPayment

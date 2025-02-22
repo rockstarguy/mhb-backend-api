@@ -1,4 +1,5 @@
 from rest_framework import generics, filters
+from django.utils.dateparse import parse_date
 from rest_framework.views import APIView  # Correct import
 from rest_framework import viewsets, status
 from rest_framework.response import Response
@@ -382,6 +383,34 @@ class UpdatePaymentStatusView(generics.UpdateAPIView):
         payment.payment_status = Payment.PaymentStatus.COMPLETED
         payment.save()
         return Response({"message": "Payment marked as completed."}, status=status.HTTP_200_OK)
+
+class PaymentSearchView(generics.ListAPIView):
+    serializer_class = PaymentSearchPaymentDateSerializer
+
+    def get_queryset(self):
+        queryset = Payment.objects.all()
+        
+        # Get start_date and end_date from request parameters
+        start_date = self.request.query_params.get('start_date')
+        end_date = self.request.query_params.get('end_date')
+
+        # Filter by payment_date range if both dates are provided
+        if start_date and end_date:
+            try:
+                start_date = parse_date(start_date)
+                end_date = parse_date(end_date)
+                if start_date and end_date:
+                    queryset = queryset.filter(payment_date__range=[start_date, end_date], payment_status="Completed")
+            except ValueError:
+                return queryset.none()  # Return empty queryset if date parsing fails
+
+        return queryset
+
+    def get(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    
 
 #########################################
 ###### Customer Views ###################
