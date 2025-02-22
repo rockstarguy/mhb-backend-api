@@ -87,7 +87,7 @@ class PaymentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Payment
-        fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'payment_status', 'transaction_reference', 'payment_date']
+        fields = ['id', 'quotation_request', 'amount_paid', 'payment_method', 'total_quantity', 'payment_status', 'transaction_reference', 'payment_date']
         read_only_fields = ['transaction_reference'] 
 
     def create(self, validated_data):

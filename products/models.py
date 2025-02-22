@@ -192,7 +192,11 @@ class QuotationItem(models.Model):
         # ✅ Update the total amount in QuotationRequest when adding/updating QuotationItem
         self.quotation_request.total_amount = self.quotation_request.items.aggregate(Sum('subtotal'))['subtotal__sum'] or 0.00
         self.quotation_request.save(update_fields=['total_amount'])
-        
+
+        # ✅ Update the total quantity in Payment model
+        total_quantity = self.quotation_request.items.aggregate(Sum('quantity'))['quantity__sum'] or 0
+        Payment.objects.filter(quotation_request=self.quotation_request).update(total_quantity=total_quantity)
+
     def __str__(self):
         return f"{self.quantity} x {self.product.name} - ₱{self.subtotal} for Quotation #{self.quotation_request.quotation_number}"
 
@@ -218,6 +222,7 @@ class Payment(models.Model):
         'QuotationRequest', on_delete=models.CASCADE, related_name="payments"
     )
     amount_paid = models.DecimalField(max_digits=10, decimal_places=2)
+    total_quantity = models.PositiveIntegerField(default=0, null=True, blank=True)
     payment_method = models.CharField(
         max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.CASH
     )
