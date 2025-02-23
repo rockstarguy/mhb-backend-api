@@ -310,7 +310,16 @@ class ProofOfPaymentViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         """Handles proof of payment image upload"""
         serializer = self.get_serializer(data=request.data)
+        print(request.data.get('payment'))
+
         if serializer.is_valid():
+
+            payment = Payment.objects.get(id=request.data.get('payment'))
+
+            if payment.payment_status == "Pending":
+                payment.payment_status = "Reviewing"
+                payment.save()
+
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
