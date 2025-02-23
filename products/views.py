@@ -396,6 +396,11 @@ class UpdatePaymentStatusView(generics.UpdateAPIView):
     
     def put(self, request, pk=None):
         payment = get_object_or_404(Payment, pk=pk)
+
+        quotation_status = QuotationRequest.objects.get(id=payment.quotation_request_id)
+        quotation_status.status = "Completed"
+        quotation_status.save()
+
         payment.payment_status = Payment.PaymentStatus.COMPLETED
         payment.save()
         return Response({"message": "Payment marked as completed."}, status=status.HTTP_200_OK)
