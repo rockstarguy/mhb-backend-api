@@ -207,18 +207,24 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
         Custom action to approve a quotation request and create a payment.
         """
         quotation_request = self.get_object()
-    
+
         # Check if already approved
         if quotation_request.status == 'Approved':
             return Response({"detail": "Quotation request is already approved."}, status=status.HTTP_400_BAD_REQUEST)
 
         # Calculate total amount from Quotation Items
         total_amount = quotation_request.total_amount
-        
+
+        # Calculate total quantity from Quotation Items
+        total_quantity = QuotationItem.objects.filter(
+            quotation_request=quotation_request
+        ).aggregate(Sum('quantity'))['quantity__sum'] or 0  # Default to 0 if no items exist
+
         # Create payment record
         payment = Payment.objects.create(
             quotation_request=quotation_request,
-            amount_paid=total_amount
+            amount_paid=total_amount,
+            total_quantity=total_quantity  # Store total quantity
         )
 
         # Update status and amount_paid in QuotationRequest
@@ -230,6 +236,7 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
             "detail": "Quotation request approved successfully.",
             "quotation_id": quotation_request.id,
             "amount_paid": total_amount,
+            "total_quantity": total_quantity,
             "payment_id": payment.id
         }, status=status.HTTP_200_OK)
 
