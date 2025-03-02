@@ -1,5 +1,6 @@
 # serializers.py
 from rest_framework import serializers
+from django.contrib.auth.models import Group
 from django.contrib.auth.models import User
 from .models import Customer
 
@@ -20,9 +21,12 @@ class CustomerSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Customer
-        fields = ['id', 'user', 'first_name', 'last_name', 'job_title', 'company_name', 'company_address', 
-                  'company_website', 'contact_email', 'contact_phone', 'secondary_contact_name', 
-                  'secondary_contact_email', 'secondary_contact_phone', 'notes']
+        fields = [
+            'id', 'user', 'first_name', 'last_name', 'job_title', 'company_name', 
+            'company_address', 'company_website', 'contact_email', 'contact_phone', 
+            'secondary_contact_name', 'secondary_contact_email', 'secondary_contact_phone', 
+            'notes'
+        ]
         read_only_fields = ['created_at', 'updated_at']
 
     def create(self, validated_data):
@@ -35,7 +39,7 @@ class CustomerSerializer(serializers.ModelSerializer):
         username = email.split('@')[0]
         
         # Generate a random password (or set a default one)
-        password = User.objects.make_random_password()
+        password = email.split('@')[0]  # User.objects.make_random_password()
 
         # Create a User
         user = User.objects.create_user(
@@ -46,7 +50,11 @@ class CustomerSerializer(serializers.ModelSerializer):
             last_name=last_name
         )
 
-        # Now, create the Customer without conflicting 'user' argument
+        # Assign the user to the default "Customer" group
+        customer_group, _ = Group.objects.get_or_create(name="Customer")
+        user.groups.add(customer_group)
+
+        # Create the Customer instance
         customer = Customer.objects.create(user=user, contact_email=email, **validated_data)
 
         return customer

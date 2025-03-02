@@ -25,8 +25,13 @@ SECRET_KEY = 'django-insecure-m^2#hlvqa0!8nls%xi_@e!!03e7+3ft-1q332@+a#)scug4lq6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['0.0.0.0','127.0.0.1','localhost']
+ALLOWED_HOSTS = ['0.0.0.0','127.0.0.1','localhost','52.221.213.15','medihubdistribution.com']
 
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# SECURE_SSL_REDIRECT = False
+
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Application definition
 
@@ -83,11 +88,22 @@ WSGI_APPLICATION = 'aaljproductinv.wsgi.application'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+   'default': {
+       'ENGINE': 'django.db.backends.sqlite3',
+       'NAME': BASE_DIR / 'db.sqlite3',
+   }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'medihub',
+#         'USER': 'medihub',
+#         'PASSWORD': 'bCXNQF/3v1h@1]5',
+#         'HOST': 'localhost',
+#         'PORT': '3306',
+#     }
+# }
 
 
 # Password validation
@@ -139,3 +155,19 @@ REST_FRAMEWORK = {
 # Media Settings
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+#INSTALLED_APPS += ['corsheaders']
+#MIDDLEWARE.insert(1, 'corsheaders.middleware.CorsMiddleware')
+
+# CORS_ALLOWED_ORIGINS = [
+#     "https://medihubdistribution.com",
+#     'http://127.0.0.1',
+#     'http://localhost'
+# ]
+
+# CSRF_TRUSTED_ORIGINS = [
+#     "https://medihubdistribution.com",
+#     'http://127.0.0.1',
+#     'http://localhost'
+# ]
+
