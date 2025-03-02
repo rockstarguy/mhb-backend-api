@@ -8,6 +8,12 @@ class Customer(models.Model):
         related_name='customer_profile',
         help_text="The user account associated with this customer"
     )
+    customer_type = models.CharField(
+        max_length=15,
+        blank=True,
+        null=True,
+        default="Private"
+    )
     first_name = models.CharField(max_length=255)
     last_name = models.CharField(max_length=255)
     job_title = models.CharField(

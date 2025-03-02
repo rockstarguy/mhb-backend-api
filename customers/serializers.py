@@ -22,7 +22,7 @@ class CustomerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Customer
         fields = [
-            'id', 'user', 'first_name', 'last_name', 'job_title', 'company_name', 
+            'id', 'user', 'customer_type', 'first_name', 'last_name', 'job_title', 'company_name', 
             'company_address', 'company_website', 'contact_email', 'contact_phone', 
             'secondary_contact_name', 'secondary_contact_email', 'secondary_contact_phone', 
             'notes'
