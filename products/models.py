@@ -81,7 +81,7 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     # New Field: 12-Character Unique Product Code
-    product_code = models.CharField(max_length=6, unique=True, blank=True, null=True, editable=False)
+    product_code = models.CharField(max_length=16, unique=True, blank=True, null=True, editable=False)
     fda_cpr = models.CharField(max_length=25, blank=True, null=True, editable=False)
 
     # def save(self, *args, **kwargs):
