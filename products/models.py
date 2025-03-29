@@ -1,5 +1,6 @@
 import os
 import uuid
+from django.db import transaction
 from django.db.models import Sum
 from datetime import timedelta, date
 from django.db import models
@@ -242,10 +243,43 @@ class Payment(models.Model):
         help_text="Upload a proof of payment (receipt, transaction screenshot, etc.)"
     )
 
+    # def save(self, *args, **kwargs):
+    #     if not self.transaction_reference:
+    #         self.transaction_reference = f"PAY-{uuid.uuid4().hex[:12].upper()}"  # Auto-generate reference
+    #     super().save(*args, **kwargs)
+
     def save(self, *args, **kwargs):
+        is_new = self._state.adding  # Check if it's a new record
+        previous_status = None
+
+        # Fetch the previous status if it's an update
+        if not is_new:
+            previous_status = Payment.objects.filter(pk=self.pk).values_list('payment_status', flat=True).first()
+
         if not self.transaction_reference:
             self.transaction_reference = f"PAY-{uuid.uuid4().hex[:12].upper()}"  # Auto-generate reference
-        super().save(*args, **kwargs)
+
+        super().save(*args, **kwargs)  # Save the record first
+
+        # ✅ Deduct stock when payment is marked as 'Completed'
+        if self.payment_status == self.PaymentStatus.COMPLETED and previous_status != self.PaymentStatus.COMPLETED:
+            with transaction.atomic():  # Ensures all or nothing update
+                for item in self.quotation_request.items.all():
+                    product = item.product
+                    
+                    if product.stock_quantity >= item.quantity:
+                        product.stock_quantity -= item.quantity
+                        product.save()
+                        
+                        # ✅ Log the transaction
+                        InventoryTransaction.objects.create(
+                            product=product,
+                            transaction_type='OUT',
+                            quantity=item.quantity,
+                            remarks=f"Stock deducted for Payment {self.transaction_reference}"
+                        )
+                    else:
+                        raise ValueError(f"Not enough stock for {product.name}")
 
     def __str__(self):
         return f"Payment {self.transaction_reference} - {self.quotation_request.id} - {self.amount_paid}"

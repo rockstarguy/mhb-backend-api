@@ -36,7 +36,7 @@ class CustomerSerializer(serializers.ModelSerializer):
         last_name = validated_data.get('last_name')
 
         # Generate a username from email
-        username = email.split('@')[0]
+        username = email # email.split('@')[0]
         
         # Generate a random password (or set a default one)
         password = email.split('@')[0]  # User.objects.make_random_password()
