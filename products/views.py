@@ -241,6 +241,28 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
         }, status=status.HTTP_200_OK)
 
 
+    @action(detail=True, methods=['patch'], url_path='reject')
+    def reject_quotation(self, request, pk=None):
+        """
+        Custom action to reject a quotation request.
+        """
+        quotation_request = self.get_object()
+
+        # Check if already rejected
+        if quotation_request.status == 'Rejected':
+            return Response({"detail": "Quotation request is already rejected."}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Update status in QuotationRequest
+        quotation_request.status = 'Rejected'
+        quotation_request.save()
+
+        return Response({
+            "detail": "Quotation request rejected successfully.",
+            "quotation_id": quotation_request.id,
+            "status": quotation_request.status
+        }, status=status.HTTP_200_OK)
+
+
     def create(self, request, *args, **kwargs):
         """
         Create a QuotationRequest with multiple QuotationItems.
