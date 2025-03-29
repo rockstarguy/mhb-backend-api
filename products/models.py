@@ -261,6 +261,10 @@ class Payment(models.Model):
 
         super().save(*args, **kwargs)  # Save the record first
 
+        # Create OrderTracking entry if payment is completed
+        if self.payment_status == self.PaymentStatus.COMPLETED and not hasattr(self, 'order_tracking'):
+            OrderTracking.objects.create(payment=self)
+
         # ✅ Deduct stock when payment is marked as 'Completed'
         if self.payment_status == self.PaymentStatus.COMPLETED and previous_status != self.PaymentStatus.COMPLETED:
             with transaction.atomic():  # Ensures all or nothing update
@@ -315,6 +319,44 @@ class Notes(models.Model):
     def __str__(self):
         return f"Note by {self.user.username} on Payment {self.payment.transaction_reference}"
     
+
+class OrderTracking(models.Model):
+    class OrderStatus(models.TextChoices):
+        PREPARING = 'Preparing', _('Preparing')
+        READY_FOR_DELIVERY = 'Ready for Delivery', _('Ready for Delivery')
+        SHIPPING = 'Shipping', _('Shipping')
+        PICKUP = 'Pickup', _('Pickup')
+
+    class ShippingProvider(models.TextChoices):
+        LBC = 'LBC', _('LBC')
+        JNT = 'JNT', _('JNT')
+        LALAMOVE = 'Lalamove', _('Lalamove')
+        JRS = 'JRS', _('JRS')
+
+    payment = models.OneToOneField(
+        'Payment', on_delete=models.CASCADE, related_name="order_tracking"
+    )
+    status = models.CharField(
+        max_length=20, choices=OrderStatus.choices, default=OrderStatus.PREPARING
+    )
+    shipping_provider = models.CharField(
+        max_length=10, choices=ShippingProvider.choices, blank=True, null=True
+    )
+    tracking_number = models.CharField(
+        max_length=50, blank=True, null=True, help_text="Tracking number for shipping providers"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        # Ensure tracking number is required when shipping
+        if self.status == self.OrderStatus.SHIPPING and not self.tracking_number:
+            raise ValueError("Tracking number is required when status is 'Shipping'.")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"Order {self.id} - Status: {self.status}"
+
 
 # class QuotationRequest(models.Model):
 #     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="quotations")
