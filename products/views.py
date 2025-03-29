@@ -177,14 +177,14 @@ class QuotationRequestViewSet(viewsets.ModelViewSet):
         # valid_until = request.query_params.get('valid_until')
 
         if customer_id:
-            queryset = queryset.filter(customer_id=customer_id, status=status) 
+            queryset = queryset.filter(customer_id=customer_id, status__in=[status, 'Rejected']) 
 
             # Apply filters dynamically
             # if customer_reference:
             #     queryset = queryset.filter(customer_id=customer_id, status=status, customer__reference__icontains=customer_reference)
 
             if quotation_number:
-                queryset = queryset.filter(customer_id=customer_id, status=status, quotation_number__icontains=quotation_number)
+                queryset = queryset.filter(customer_id=customer_id, status__in=[status, 'Rejected'], quotation_number__icontains=quotation_number)
         else:
             queryset = queryset.filter(status=status) 
 
