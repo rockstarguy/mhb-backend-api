@@ -543,7 +543,50 @@ class QuotationItemByRequestAPIView(APIView):
         return Response({"message": "Quotation Item deleted successfully.", "new_total_amount": new_total}, status=status.HTTP_204_NO_CONTENT)
 
 
+class OrderTrackingViewSet(viewsets.ViewSet):
+    """
+    API to manage order tracking.
+    """
 
+    def retrieve(self, request, pk=None):
+        """Get Order Tracking by Payment ID"""
+        try:
+            order_tracking = OrderTracking.objects.get(payment_id=pk)
+            serializer = OrderTrackingSerializer(order_tracking)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        except OrderTracking.DoesNotExist:
+            return Response({"error": "Order tracking not found for this payment."}, status=status.HTTP_404_NOT_FOUND)
+
+    @action(detail=True, methods=['patch'], url_path='update-status')
+    def update_status(self, request, pk=None):
+        """
+        Update order tracking status and tracking number.
+        """
+        try:
+            order_tracking = OrderTracking.objects.get(payment_id=pk)
+            status_value = request.data.get("status")
+            shipping_provider = request.data.get("shipping_provider", None)
+            tracking_number = request.data.get("tracking_number", None)
+
+            # Update fields if provided
+            if status_value:
+                order_tracking.status = status_value
+
+            if shipping_provider:
+                order_tracking.shipping_provider = shipping_provider
+
+            if tracking_number:
+                order_tracking.tracking_number = tracking_number
+
+            # Save the updated tracking details
+            order_tracking.save()
+
+            return Response(
+                {"message": "Order tracking updated successfully."},
+                status=status.HTTP_200_OK,
+            )
+        except OrderTracking.DoesNotExist:
+            return Response({"error": "Order tracking not found for this payment."}, status=status.HTTP_404_NOT_FOUND)
 
 
 

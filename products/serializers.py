@@ -220,6 +220,10 @@ class BulkProductUploadSerializer(serializers.Serializer):
         return {"message": "File uploaded successfully!"}
     
 
+class OrderTrackingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderTracking
+        fields = '__all__'
 
 #########################################
 ###### Customer Serializer ##############

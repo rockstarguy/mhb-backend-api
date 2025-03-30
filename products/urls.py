@@ -17,7 +17,8 @@ from .views import (
     BulkProductUploadView,
     PaymentsReviewingView,
     UpdatePaymentStatusView,
-    PaymentSearchView
+    PaymentSearchView,
+    OrderTrackingViewSet
 )
 
 # Create a router and register viewsets
@@ -33,6 +34,8 @@ router.register(r'quotation-requests', QuotationRequestViewSet, basename='quotat
 router.register(r'payments', PaymentViewSet, basename='payment')
 router.register(r'proof-of-payment', ProofOfPaymentViewSet, basename='proof-of-payment')
 router.register(r'payment-notes', NotesViewSet, basename='notes')
+router.register(r'order-tracking', OrderTrackingViewSet, basename='order-tracking')
+
 
 #################### Customer Url #############################
 router.register(r'customer/products', ProductCustomerListViewSet, basename='product-customer-list')
