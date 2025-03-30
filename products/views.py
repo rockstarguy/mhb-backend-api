@@ -589,9 +589,27 @@ class OrderTrackingViewSet(viewsets.ViewSet):
             return Response({"error": "Order tracking not found for this payment."}, status=status.HTTP_404_NOT_FOUND)
 
 
+class PaymenTotalAmountPaidViewSet(viewsets.ModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PaymentSerializer
 
+    @action(detail=False, methods=['get'], url_path='total-reviewing')
+    def total_reviewing_amount(self, request):
+        """
+        Returns the total amount paid for payments with status 'Reviewing'.
+        """
+        total_amount = Payment.objects.filter(payment_status=Payment.PaymentStatus.REVIEWING).aggregate(Sum('amount_paid'))['amount_paid__sum'] or 0
 
+        return Response({"total_reviewing_amount": total_amount}, status=status.HTTP_200_OK)
 
+    @action(detail=False, methods=['get'], url_path='total-completed')
+    def total_completed_payments(self, request):
+        """
+        API endpoint to get the total amount_paid for payments with 'Completed' status.
+        """
+        total_amount = Payment.objects.filter(payment_status=Payment.PaymentStatus.COMPLETED).aggregate(total=Sum('amount_paid'))['total'] or 0
+
+        return Response({"total_completed_amount": total_amount}, status=status.HTTP_200_OK)
 
 
 

@@ -18,7 +18,8 @@ from .views import (
     PaymentsReviewingView,
     UpdatePaymentStatusView,
     PaymentSearchView,
-    OrderTrackingViewSet
+    OrderTrackingViewSet,
+    PaymenTotalAmountPaidViewSet
 )
 
 # Create a router and register viewsets
@@ -35,7 +36,7 @@ router.register(r'payments', PaymentViewSet, basename='payment')
 router.register(r'proof-of-payment', ProofOfPaymentViewSet, basename='proof-of-payment')
 router.register(r'payment-notes', NotesViewSet, basename='notes')
 router.register(r'order-tracking', OrderTrackingViewSet, basename='order-tracking')
-
+router.register(r'total-payments', PaymenTotalAmountPaidViewSet, basename='total-payment')
 
 #################### Customer Url #############################
 router.register(r'customer/products', ProductCustomerListViewSet, basename='product-customer-list')
