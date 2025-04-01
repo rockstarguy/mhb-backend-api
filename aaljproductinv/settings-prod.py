@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-m^2#hlvqa0!8nls%xi_@e!!03e7+3ft-1q332@+a#)scug4lq6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['0.0.0.0','127.0.0.1','localhost','52.221.213.15','54.179.106.248','medihubdistribution.com']
+ALLOWED_HOSTS = ['0.0.0.0','127.0.0.1','localhost','54.179.106.248','medihubdistribution.com']
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
