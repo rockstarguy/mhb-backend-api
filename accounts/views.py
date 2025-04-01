@@ -39,6 +39,7 @@ class LoginViewSet(generics.GenericAPIView):
         # Only include customer_id if it exists
         if customer_id:
             response_data["customer_id"] = customer_id
+            response_data["customer_type"] = customer.customer_type
 
         return Response(response_data, status=status.HTTP_200_OK)
 
